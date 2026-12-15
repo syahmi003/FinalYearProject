@@ -80,7 +80,7 @@ TOPIC_LEARNING_VIDEOS = {
     2: "https://www.youtube.com/embed/Xv8-8S3sG0U?si=XyXb_TIdVgYaAMfr",
     3: "https://www.youtube.com/embed/uv76P-QiHZ0?si=jB8MPwVh76wq-_ZP",
     4: "https://www.youtube.com/embed/FQGA1wq-UqY?si=QAUV0kzYsis5obIS",
-    5: "https://www.youtube.com/embed/x-59fJ6dl48?si=iN3Q-N6vXO-fcqeI",
+    5: "https://www.youtube.com/embed/x-59fJ6dI48?si=ZAOckruH0rfFrSRr",
 }
 PASSING_SCORE = 20
 ADAPTIVE_QUESTION_COUNT = 5
