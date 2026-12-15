@@ -1,0 +1,404 @@
+{
+  "topics": {
+    "1": {
+      "topic_name": "Buli Siber",
+      "questions": {
+        "1": {
+          "question": "Anda melihat rakan sekelas sering diejek dalam sembang kumpulan kelas. Apakah cara paling bertanggungjawab untuk menanganinya?",
+          "options": {
+            "A": "Sertai ejekan itu supaya anda tidak menjadi sasaran.",
+            "B": "Abaikannya; itu cuma gurauan dalam talian.",
+            "C": "Simpan tangkap layar sebagai bukti, keluar daripada sembang dan laporkan kepada orang dewasa yang dipercayai atau pihak sekolah.",
+            "D": "Hantar mesej peribadi kepada pembuli dan ugut mereka."
+          },
+          "explanations": {
+            "A": "Salah. Menyertai ejekan menjadikan anda sebahagian daripada masalah dan pelaku buli siber.",
+            "B": "Salah. Jika dibiarkan, buli mungkin berterusan dan mangsa tidak mendapat sokongan.",
+            "C": "Betul! Simpan bukti dan minta bantuan pihak yang dipercayai ialah cara yang selamat dan berkesan untuk menghentikannya.",
+            "D": "Salah. Ugutan boleh memburukkan keadaan dan menyebabkan anda turut dikenakan tindakan."
+          }
+        },
+        "2": {
+          "question": "Antara berikut, yang manakah dianggap sebagai 'doxing', iaitu bentuk buli siber yang serius?",
+          "options": {
+            "A": "Berhenti mengikuti seseorang di Instagram.",
+            "B": "Menulis pendapat yang berbeza tentang filem di ruangan komen.",
+            "C": "Menerbitkan alamat rumah dan nombor telefon peribadi seseorang dalam talian tanpa kebenarannya.",
+            "D": "Menggunakan meme sinis dalam sembang."
+          },
+          "explanations": {
+            "A": "Salah. Berhenti mengikuti seseorang ialah tindakan biasa di media sosial, bukannya doxing.",
+            "B": "Salah. Perbezaan pendapat ialah perkara biasa dalam perbincangan dalam talian jika disampaikan dengan sopan.",
+            "C": "Betul! Doxing ialah tindakan mendedahkan maklumat peribadi dan sensitif seseorang kepada umum tanpa kebenarannya.",
+            "D": "Salah. Sindiran mungkin kurang sopan, tetapi tidak mendedahkan maklumat peribadi sensitif seseorang."
+          }
+        },
+        "3": {
+          "question": "Jika anda menerima mesej tanpa nama yang menyakitkan hati melalui aplikasi media sosial, apakah tindakan pertama yang terbaik?",
+          "options": {
+            "A": "Balas dengan marah untuk menunjukkan bahawa anda tidak takut.",
+            "B": "Gunakan fungsi aplikasi untuk menyekat pengguna itu dan melaporkan mesej tersebut.",
+            "C": "Siarkan mesej itu kepada umum supaya rakan anda boleh mempertahankan anda.",
+            "D": "Padam aplikasi itu terus."
+          },
+          "explanations": {
+            "A": "Salah. Membalas selalunya memberi pembuli reaksi yang mereka mahu dan boleh memburukkan konflik.",
+            "B": "Betul! Fungsi keselamatan platform membantu melindungi anda dan memaklumkan pentadbir tentang kelakuan buruk.",
+            "C": "Salah. Menyiarkan mesej itu kepada umum boleh mencetuskan lebih banyak masalah atau gangguan.",
+            "D": "Salah. Berehat daripada skrin mungkin baik, tetapi memadam aplikasi tidak melaporkan pembuli atau membantu platform mengambil tindakan."
+          }
+        },
+        "4": {
+          "question": "Jika anda menerima gambar rakan sekelas yang memalukan lalu menghantarnya kepada rakan-rakan, apakah peranan anda?",
+          "options": {
+            "A": "Pemerhati pasif kerana anda bukan orang yang mengambil gambar itu.",
+            "B": "Peserta buli siber kerana perkongsian itu menyebarkan kesan buruk.",
+            "C": "Rakan yang prihatin kerana anda hanya memaklumkan kumpulan sembang.",
+            "D": "Pembela kerana anda meningkatkan kesedaran tentang gambar itu."
+          },
+          "explanations": {
+            "A": "Salah. Pemerhati hanya melihat buli berlaku tanpa bertindak. Menekan butang 'hantar' atau 'kongsi' ialah tindakan yang menyebarkan aib.",
+            "B": "Betul! Walaupun anda tidak memulakan khabar angin atau mengambil gambar itu, menyebarkan kandungan yang memudaratkan menjadikan anda peserta aktif dalam buli siber.",
+            "C": "Salah. Menyebarkan perkara peribadi atau memalukan seseorang ialah perbuatan yang memudaratkan, bukannya perkongsian mesra.",
+            "D": "Salah. Pembela akan memadam gambar itu, menyokong mangsa dan melaporkan pembuli. Menyebarkannya memburukkan keadaan."
+          }
+        },
+        "5": {
+          "question": "Bagaimanakah anda boleh menjadi 'pembela' dan bukannya 'pemerhati' apabila melihat buli siber?",
+          "options": {
+            "A": "Membaca komen secara senyap tanpa berbuat apa-apa.",
+            "B": "Menghantar mesej peribadi yang menyokong mangsa dan menggalakkannya mendapatkan bantuan.",
+            "C": "Menyukai komen yang menyakitkan hati supaya anda kelihatan seperti orang lain.",
+            "D": "Menyerang pembuli secara agresif dalam ruangan komen awam."
+          },
+          "explanations": {
+            "A": "Salah. Tidak berbuat apa-apa menjadikan anda pemerhati dan tidak membantu mangsa.",
+            "B": "Betul! Menghubungi mangsa secara peribadi menunjukkan bahawa mereka tidak bersendirian dan merupakan cara yang selamat untuk membantu.",
+            "C": "Salah. Menyukai komen yang menyakitkan hati menggalakkan pembuli dan memburukkan keadaan mangsa.",
+            "D": "Salah. Membalas secara agresif boleh memburukkan keadaan dan mencetuskan pertengkaran terbuka."
+          }
+        }
+      }
+    },
+    "2": {
+      "topic_name": "Pemangsaan Dalam Talian",
+      "questions": {
+        "1": {
+          "question": "Seseorang yang anda kenali hanya daripada pelayan permainan dalam talian mula bertanya soalan peribadi seperti nama sekolah anda dan sama ada ibu bapa anda berada di rumah. Apakah yang patut anda lakukan?",
+          "options": {
+            "A": "Beritahu mereka, tetapi berikan nama sekolah palsu sebagai langkah berjaga-jaga.",
+            "B": "Berhenti berhubung serta-merta, sekat mereka dan beritahu orang dewasa yang dipercayai.",
+            "C": "Tanya soalan yang sama untuk mengetahui sama ada mereka bercakap benar.",
+            "D": "Teruskan berbual, tetapi tukar topik."
+          },
+          "explanations": {
+            "A": "Salah. Terus berinteraksi mengekalkan hubungan dengan seseorang yang mungkin berbahaya.",
+            "B": "Betul! Hentikan hubungan serta-merta dan beritahu orang dewasa yang dipercayai apabila orang tidak dikenali bertanya soalan peribadi.",
+            "C": "Salah. Berinteraksi memberi mereka lebih banyak peluang untuk memperdaya atau berbohong kepada anda.",
+            "D": "Salah. Mereka mungkin akan cuba mengalihkan perbualan kembali kepada maklumat peribadi anda."
+          }
+        },
+        "2": {
+          "question": "Apakah taktik biasa yang digunakan pemangsa dalam talian untuk mendapatkan kepercayaan pengguna yang lebih muda?",
+          "options": {
+            "A": "Terus meminta wang.",
+            "B": "Berpura-pura mempunyai minat yang sama, mendengar masalah mereka dan menawarkan 'hadiah' seperti kredit permainan.",
+            "C": "Menghantar pautan ke laman web pendidikan.",
+            "D": "Menggunakan bahasa rasmi dan profesional."
+          },
+          "explanations": {
+            "A": "Salah. Pemangsa biasanya cuba mendapatkan kepercayaan mangsa sebelum membuat permintaan.",
+            "B": "Betul! Pemangsa berpura-pura menjadi rakan rapat, mendengar masalah dan memberi hadiah untuk mewujudkan ikatan emosi palsu.",
+            "C": "Salah. Pemangsa mahu membina hubungan peribadi dan emosi, bukannya membantu kerja sekolah.",
+            "D": "Salah. Mereka biasanya menggunakan bahasa santai dan mesra supaya kelihatan mudah didekati."
+          }
+        },
+        "3": {
+          "question": "Rakan dalam talian yang belum pernah anda temui meminta anda berpindah daripada sembang permainan awam ke aplikasi mesej peribadi yang disulitkan. Mengapakah ini tanda amaran?",
+          "options": {
+            "A": "Aplikasi peribadi menggunakan terlalu banyak data telefon.",
+            "B": "Pemangsa cuba mengasingkan anda dalam sembang peribadi supaya orang lain tidak dapat melihat perbualan atau membantu.",
+            "C": "Aplikasi yang disulitkan mungkin mempunyai emoji yang kurang menarik.",
+            "D": "Sebenarnya, sembang awam lebih berbahaya."
+          },
+          "explanations": {
+            "A": "Salah. Penggunaan data tidak berkaitan dengan sebab berpindah ke aplikasi peribadi menjadi tanda amaran keselamatan.",
+            "B": "Betul! Pemangsa cuba membawa perbualan keluar daripada ruang awam yang dipantau supaya mereka boleh memperdaya anda tanpa dilihat atau dihentikan.",
+            "C": "Salah. Bahaya sebenar ialah kurangnya pemantauan dan keterlihatan, bukannya ciri aplikasi.",
+            "D": "Salah. Sembang awam atau yang dipantau biasanya lebih selamat kerana orang lain boleh mengesan dan melaporkan kelakuan tidak wajar."
+          }
+        },
+        "4": {
+          "question": "Mengapakah berbahaya untuk menerima permintaan rakan daripada 'rakan kepada rakan' yang sebenarnya tidak anda kenali?",
+          "options": {
+            "A": "Garis masa media sosial anda akan menjadi terlalu penuh.",
+            "B": "Profil palsu mungkin menggunakan rakan yang sama untuk kelihatan dipercayai dan mendapatkan maklumat peribadi anda.",
+            "C": "Anda mungkin perlu menyukai hantaran mereka.",
+            "D": "Algoritma media sosial akan keliru."
+          },
+          "explanations": {
+            "A": "Salah. Walaupun hantaran anda mungkin bertambah, bahaya sebenar ialah pendedahan maklumat peribadi.",
+            "B": "Betul! Pemangsa mungkin menambah kenalan anda supaya profil palsu kelihatan sah dan anda menerima permintaan mereka.",
+            "C": "Salah. Risiko utama berkaitan keselamatan diri dan privasi, bukannya kewajipan sosial.",
+            "D": "Salah. Keselamatan diri dan privasi data anda ialah perkara utama yang perlu dipertimbangkan."
+          }
+        },
+        "5": {
+          "question": "Apakah peraturan paling selamat apabila berkongsi gambar dengan seseorang yang hanya anda kenali dalam talian?",
+          "options": {
+            "A": "Hantar hanya gambar yang hilang selepas beberapa saat.",
+            "B": "Hantar gambar hanya jika mereka menghantar gambar dahulu.",
+            "C": "Jangan hantar gambar, terutamanya gambar peribadi, kerana anda tidak dapat memastikan siapa sebenarnya di sebalik akaun itu.",
+            "D": "Hantar gambar hanya jika akaun anda ditetapkan sebagai peribadi."
+          },
+          "explanations": {
+            "A": "Salah. Penerima masih boleh merakam atau mengambil tangkap layar gambar itu tanpa pengetahuan anda.",
+            "B": "Salah. Pemangsa boleh menghantar gambar palsu yang ditemui di internet untuk memperdaya anda.",
+            "C": "Betul! Anda tidak dapat memastikan sepenuhnya siapa penerima itu. Selepas gambar dihantar, anda hilang kawalan terhadap siapa yang melihat atau menyimpannya.",
+            "D": "Salah. Akaun peribadi tidak melindungi gambar yang dihantar terus kepada orang yang tidak anda kenali."
+          }
+        }
+      }
+    },
+    "3": {
+      "topic_name": "Pancingan Data",
+      "questions": {
+        "1": {
+          "question": "Anda menerima e-mel mendesak yang mengatakan akaun Spotify anda akan digantung dalam masa 24 jam jika anda tidak menekan pautan dan 'mengesahkan butiran pembayaran'. E-mel itu mempunyai beberapa kesilapan ejaan. Apakah kemungkinan besar perkara ini?",
+          "options": {
+            "A": "Kesilapan bil yang sah.",
+            "B": "Pancingan data.",
+            "C": "Perisian hasad.",
+            "D": "Kecurian identiti."
+          },
+          "explanations": {
+            "A": "Salah. Syarikat yang sah jarang menggunakan ugutan mendesak atau membuat banyak kesilapan dalam komunikasi rasmi.",
+            "B": "Betul! Bahasa mendesak, ancaman penggantungan akaun dan kesilapan ejaan ialah tanda biasa cubaan mencuri maklumat log masuk atau kad anda.",
+            "C": "Salah. Perisian hasad ialah perisian berbahaya; e-mel ini pula cuba memperdaya anda supaya memberikan maklumat.",
+            "D": "Salah. Penipuan pancingan data boleh menyebabkan kecurian identiti, tetapi e-mel yang memperdaya itu sendiri ialah pancingan data."
+          }
+        },
+        "2": {
+          "question": "Anda menerima SMS yang mengatakan anda memenangi iPhone percuma dan perlu menekan pautan untuk menuntut hadiah. Apakah nama khusus serangan ini?",
+          "options": {
+            "A": "Pancingan suara",
+            "B": "Pancingan data melalui SMS",
+            "C": "Pengalihan ke laman palsu",
+            "D": "Doxing"
+          },
+          "explanations": {
+            "A": "Salah. Pancingan suara berlaku melalui panggilan telefon.",
+            "B": "Betul! Smishing ialah serangan pancingan data yang dihantar melalui SMS atau mesej teks.",
+            "C": "Salah. Pharming ialah serangan yang mengalihkan anda ke laman web palsu tanpa pengetahuan anda.",
+            "D": "Salah. Doxing ialah tindakan menerbitkan maklumat peribadi seseorang dalam talian."
+          }
+        },
+        "3": {
+          "question": "Sebelum menekan pautan dalam e-mel pada komputer, apakah cara mudah untuk memeriksa keselamatannya?",
+          "options": {
+            "A": "Tekan pautan dengan cepat dan tutup tab jika kelihatan mencurigakan.",
+            "B": "Halakan tetikus ke pautan tanpa menekannya untuk melihat alamat laman web sebenar.",
+            "C": "Majukan e-mel itu kepada rakan untuk melihat sama ada mereka menekannya.",
+            "D": "Balas e-mel dan tanya sama ada pautan itu selamat."
+          },
+          "explanations": {
+            "A": "Salah. Menekan pautan berbahaya walaupun seketika boleh memuat turun perisian hasad atau mengesahkan alamat e-mel anda aktif.",
+            "B": "Betul! Menghalakan tetikus memaparkan alamat sebenar pautan dan membolehkan anda menyemak sama ada ia sepadan dengan laman syarikat yang betul.",
+            "C": "Salah. Memajukan pautan berbahaya boleh membahayakan keselamatan digital rakan anda.",
+            "D": "Salah. Membalas e-mel memberitahu penipu bahawa alamat anda aktif dan boleh menjadikan anda sasaran."
+          }
+        },
+        "4": {
+          "question": "Antara berikut, yang manakah tanda amaran utama bahawa e-mel mungkin satu cubaan pancingan data?",
+          "options": {
+            "A": "E-mel itu menggunakan nama anda yang betul.",
+            "B": "E-mel itu datang daripada alamat seperti support-team@paypa1-security.com dan bukannya paypal.com.",
+            "C": "E-mel itu memaparkan logo syarikat.",
+            "D": "E-mel itu menggunakan nada yang sopan."
+          },
+          "explanations": {
+            "A": "Salah. Penipu boleh mencari nama anda dalam talian atau mendapatkannya daripada kebocoran data. Nama anda sahaja tidak membuktikan e-mel itu selamat.",
+            "B": "Betul! Penipu sering menggunakan alamat yang hampir sama dengan alamat sebenar, contohnya menggantikan huruf 'l' dengan nombor '1'.",
+            "C": "Salah. Sesiapa sahaja boleh menyalin logo syarikat daripada internet dan memasukkannya ke dalam e-mel.",
+            "D": "Salah. Penipu juga boleh menulis dengan sopan supaya kelihatan profesional dan mendapat kepercayaan anda."
+          }
+        },
+        "5": {
+          "question": "Mengapakah anda tidak patut menggunakan nombor telefon dalam e-mel yang mencurigakan untuk memeriksa kesahihannya?",
+          "options": {
+            "A": "Nombor itu mungkin nombor antarabangsa.",
+            "B": "Pelaku pancingan data mungkin menyediakan pusat panggilan palsu. Cari sendiri nombor sebenar syarikat di laman rasmi mereka.",
+            "C": "Panggilan telefon mengambil terlalu banyak masa.",
+            "D": "Mereka tidak akan menjawab panggilan."
+          },
+          "explanations": {
+            "A": "Salah. Walaupun nombor itu mungkin nombor antarabangsa, bahaya sebenar ialah orang yang menjawab panggilan.",
+            "B": "Betul! Penipu mungkin menyediakan khidmat pelanggan palsu untuk memperdaya anda supaya memberikan akses kepada akaun melalui telefon.",
+            "C": "Salah. Isunya ialah keselamatan, bukannya kemudahan.",
+            "D": "Salah. Mereka mahu anda menelefon supaya mereka boleh memperdaya anda secara langsung."
+          }
+        }
+      }
+    },
+    "4": {
+      "topic_name": "Kecurian Identiti",
+      "questions": {
+        "1": {
+          "question": "Antara maklumat berikut, yang manakah Maklumat Pengenalan Peribadi (PII) dan tidak patut dikongsi secara terbuka di media sosial?",
+          "options": {
+            "A": "Kumpulan muzik kegemaran anda.",
+            "B": "Tarikh lahir penuh dan alamat rumah anda.",
+            "C": "Bandar tempat tinggal anda.",
+            "D": "Gambar anjing anda."
+          },
+          "explanations": {
+            "A": "Salah. Cita rasa muzik biasanya selamat dikongsi dan tidak boleh digunakan untuk mencuri identiti anda.",
+            "B": "Betul! Maklumat ini boleh digunakan penjenayah untuk menjawab soalan keselamatan, memintas pengesahan bank atau menyamar sebagai anda.",
+            "C": "Salah. Nama bandar ialah maklumat umum, tetapi anda tetap tidak patut berkongsi lokasi tepat anda secara langsung.",
+            "D": "Salah. Gambar haiwan peliharaan biasanya selamat, kecuali nama haiwan itu digunakan sebagai jawapan soalan keselamatan anda."
+          }
+        },
+        "2": {
+          "question": "Apakah sebab utama penjenayah siber cuba mencuri identiti anda?",
+          "options": {
+            "A": "Untuk mendapatkan lebih ramai pengikut di media sosial.",
+            "B": "Untuk membuat kerja sekolah anda.",
+            "C": "Untuk mendapatkan keuntungan kewangan, seperti membuka kad kredit atas nama anda atau mengakses akaun bank anda.",
+            "D": "Untuk mengenakan rakan-rakan anda."
+          },
+          "explanations": {
+            "A": "Salah. Penjenayah biasanya mahukan sesuatu yang lebih bernilai daripada populariti di media sosial.",
+            "B": "Salah. Ini bukan sebab sebenar penjenayah siber mencuri identiti.",
+            "C": "Betul! Penjenayah siber mencuri identiti terutamanya untuk melakukan penipuan kewangan, seperti membuka kad kredit atau mengeluarkan wang daripada akaun anda.",
+            "D": "Salah. Walaupun rakan mungkin mengenakan anda, penjenayah sebenar mencuri identiti untuk melakukan penipuan."
+          }
+        },
+        "3": {
+          "question": "Bagaimanakah penggunaan kata laluan yang sama untuk e-mel sekolah, Instagram dan akaun bank meningkatkan risiko kecurian identiti?",
+          "options": {
+            "A": "Komputer anda akan menjadi lebih perlahan.",
+            "B": "Jika penggodam memecah masuk satu akaun, mereka boleh menggunakan kata laluan itu untuk mengakses akaun anda yang lain.",
+            "C": "Laman web akan keliru lalu mengunci akaun anda.",
+            "D": "Risiko tidak meningkat; cara ini cuma lebih mudah diingati."
+          },
+          "explanations": {
+            "A": "Salah. Cara anda menggunakan kata laluan tidak menjejaskan kelajuan pemprosesan komputer.",
+            "B": "Betul! Jika kata laluan bocor daripada satu laman, penggodam mungkin mencubanya pada akaun lain untuk mengambil alih akaun tersebut.",
+            "C": "Salah. Laman web ialah sistem yang berasingan dan tidak keliru kerana anda menggunakan kata laluan sama di tempat lain.",
+            "D": "Salah. Walaupun mudah diingati, penggunaan semula kata laluan memudahkan penggodam mengambil alih akaun anda."
+          }
+        },
+        "4": {
+          "question": "Anda melihat hantaran yang tidak ditulis oleh anda pada akaun media sosial dan rakan memberitahu bahawa anda menghantar pautan pelik melalui mesej peribadi. Apakah yang mungkin berlaku?",
+          "options": {
+            "A": "Aplikasi anda perlu dikemas kini.",
+            "B": "Telefon anda mempunyai virus.",
+            "C": "Akaun anda telah diceroboh atau diambil alih.",
+            "D": "Aplikasi itu mengalami gangguan."
+          },
+          "explanations": {
+            "A": "Salah. Aplikasi lama mungkin terhenti, tetapi biasanya tidak menulis hantaran atau menghantar pautan kepada rakan secara automatik.",
+            "B": "Salah. Ini mungkin berlaku, tetapi aktiviti akaun tanpa kebenaran biasanya menunjukkan maklumat log masuk telah diceroboh.",
+            "C": "Betul! Jika akaun anda melakukan sesuatu tanpa kebenaran anda, penggodam mungkin telah mendapatkan kata laluan dan mengambil alih akaun itu.",
+            "D": "Salah. Gangguan aplikasi tidak akan menulis mesej peribadi yang mengandungi pautan pelik."
+          }
+        },
+        "5": {
+          "question": "Apakah salah satu cara paling berkesan untuk melindungi akaun daripada diambil alih walaupun penggodam meneka kata laluan anda?",
+          "options": {
+            "A": "Kerap menukar gambar profil.",
+            "B": "Mengaktifkan Pengesahan Berbilang Faktor (MFA) atau Pengesahan Dua Faktor (2FA).",
+            "C": "Menggunakan huruf besar sahaja dalam kata laluan.",
+            "D": "Log masuk hanya dari rumah."
+          },
+          "explanations": {
+            "A": "Salah. Menukar gambar profil tidak meningkatkan keselamatan log masuk akaun.",
+            "B": "Betul! Pengesahan berbilang faktor memerlukan langkah kedua, seperti kod telefon, dan boleh menghalang penggodam walaupun mereka mengetahui kata laluan anda.",
+            "C": "Salah. Kata laluan yang hanya menggunakan huruf besar sebenarnya lebih mudah diteka oleh perisian penggodam.",
+            "D": "Salah. Penggodam boleh mengakses akaun melalui internet dari mana-mana lokasi."
+          }
+        }
+      }
+    },
+    "5": {
+      "topic_name": "Perisian Hasad dan Muat Turun Berbahaya",
+      "questions": {
+        "1": {
+          "question": "Anda cuba memuat turun permainan video berbayar secara percuma daripada laman tidak rasmi. Fail itu berakhir dengan .exe dan bukannya format permainan biasa. Apakah risiko yang paling mungkin?",
+          "options": {
+            "A": "Grafik permainan itu cuma kurang menarik.",
+            "B": "Fail itu mengandungi perisian hasad seperti Trojan yang menyamar sebagai permainan.",
+            "C": "Pembekal internet akan mengenakan bayaran lebih.",
+            "D": "Permainan itu menggunakan bahasa yang berbeza."
+          },
+          "explanations": {
+            "A": "Salah. Risiko sebenar ialah keselamatan peranti anda, bukannya mutu grafik permainan.",
+            "B": "Betul! Versi percuma atau cetak rompak bagi perisian berbayar sering menyembunyikan program berbahaya seperti Trojan dalam fail pemasang palsu.",
+            "C": "Salah. Pembekal internet mengenakan bayaran berdasarkan penggunaan data, tetapi jenis fail tertentu tidak menyebabkan caj tambahan.",
+            "D": "Salah. Permainan itu mungkin menggunakan bahasa lain, tetapi bahaya utama ialah jangkitan perisian hasad."
+          }
+        },
+        "2": {
+          "question": "Apakah jenis perisian hasad yang mengunci fail komputer dan meminta bayaran untuk memulihkan akses?",
+          "options": {
+            "A": "Perisian pengintip",
+            "B": "Perisian iklan",
+            "C": "Perisian tebusan",
+            "D": "Cecacing komputer"
+          },
+          "explanations": {
+            "A": "Salah. Perisian pengintip memantau aktiviti secara rahsia dan mencuri data, tetapi biasanya tidak mengunci fail.",
+            "B": "Salah. Perisian iklan memenuhi skrin anda dengan iklan timbul yang mengganggu.",
+            "C": "Betul! Perisian tebusan menyulitkan fail supaya anda tidak dapat membukanya, kemudian meminta bayaran tebusan untuk memulihkannya.",
+            "D": "Salah. Cecacing ialah perisian hasad yang menyalin dirinya melalui rangkaian, tetapi tidak semestinya mengunci fail untuk meminta tebusan."
+          }
+        },
+        "3": {
+          "question": "Mengapakah berbahaya untuk memasukkan pemacu USB yang ditemui di atas tanah ke dalam komputer riba?",
+          "options": {
+            "A": "USB itu mungkin rosak dan merosakkan port komputer.",
+            "B": "USB itu mungkin diprogramkan untuk memasang perisian hasad secara automatik apabila disambungkan.",
+            "C": "USB itu mungkin milik seorang guru.",
+            "D": "USB itu akan memadam semua gambar anda."
+          },
+          "explanations": {
+            "A": "Salah. Kerosakan fizikal mungkin berlaku, tetapi risiko keselamatan siber jauh lebih serius.",
+            "B": "Betul! Penyerang mungkin meninggalkan USB yang dijangkiti di tempat awam dengan harapan seseorang memasukkannya lalu perisian hasad dipasang secara senyap.",
+            "C": "Salah. Walaupun USB itu kelihatan seperti milik orang yang dikenali, jangan sambungkan peranti yang tidak disahkan.",
+            "D": "Salah. Perisian hasad boleh memadam fail, tetapi mungkin juga direka untuk mencuri kata laluan atau mengawal komputer secara senyap."
+          }
+        },
+        "4": {
+          "question": "Anda memuat turun aplikasi percuma yang kononnya menukar fon telefon, tetapi aplikasi itu meminta akses kepada mikrofon, kamera dan kenalan. Apakah yang patut anda lakukan?",
+          "options": {
+            "A": "Benarkan semua akses kerana setiap aplikasi memerlukannya.",
+            "B": "Tolak kebenaran dan nyahpasang aplikasi itu kerana mungkin perisian pengintip yang cuba mengumpul data anda.",
+            "C": "Benarkan akses tetapi tutup kamera.",
+            "D": "Benarkan akses kepada kenalan sahaja."
+          },
+          "explanations": {
+            "A": "Salah. Aplikasi fon tidak mempunyai sebab yang munasabah untuk menggunakan kamera atau mikrofon.",
+            "B": "Betul! Aplikasi yang meminta kebenaran yang tidak diperlukan mungkin menyamar sebagai aplikasi biasa untuk mengumpul data peribadi anda.",
+            "C": "Salah. Walaupun kamera ditutup, aplikasi itu masih boleh merakam audio atau mencuri nombor telefon dalam kenalan anda.",
+            "D": "Salah. Aplikasi fon juga tidak memerlukan kenalan anda. Akses yang tidak diperlukan menimbulkan risiko privasi."
+          }
+        },
+        "5": {
+          "question": "Apakah cara terbaik untuk memastikan aplikasi yang dimuat turun ke telefon tidak mengandungi perisian hasad?",
+          "options": {
+            "A": "Muat turun aplikasi hanya daripada sumber rasmi seperti Apple App Store atau Google Play Store.",
+            "B": "Muat turun aplikasi melalui pautan yang dihantar oleh rakan.",
+            "C": "Gunakan gedung aplikasi pihak ketiga kerana lebih banyak aplikasi percuma tersedia.",
+            "D": "Muat turun aplikasi yang mempunyai paling banyak ulasan lima bintang tanpa mengira sumbernya."
+          },
+          "explanations": {
+            "A": "Betul! Gedung rasmi seperti Google Play dan Apple App Store memeriksa aplikasi untuk mencari virus dan masalah keselamatan sebelum pengguna memuat turunnya.",
+            "B": "Salah. Rakan anda mungkin tidak sengaja menghantar pautan aplikasi berbahaya atau akaun mereka mungkin telah digodam.",
+            "C": "Salah. Gedung pihak ketiga mungkin tidak menjalankan pemeriksaan keselamatan yang ketat, jadi perisian hasad lebih mudah dimuat turun.",
+            "D": "Salah. Penipu boleh membeli atau menggunakan bot untuk menghasilkan ulasan lima bintang palsu."
+          }
+        }
+      }
+    }
+  }
+}

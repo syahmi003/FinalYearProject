@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Learning video") }} · {{ topic_name }} · CyberAware{% endblock %}
+
+{% block content %}
+<main class="flex flex-1 flex-col items-center px-4 py-8 sm:px-6">
+  <section class="w-full max-w-4xl rounded-[28px] bg-white px-5 py-7 shadow-[0_24px_60px_rgba(40,10,80,0.25)] sm:px-9 sm:py-10">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <p class="mb-5 rounded-2xl bg-violet-50 px-4 py-3 text-sm font-bold text-violet-800">{{ _(messages[0]) }}</p>
+      {% endif %}
+    {% endwith %}
+    <p class="text-sm font-extrabold uppercase tracking-wide text-violet-500">{{ _("Learning video") }}</p>
+    <h1 class="mt-2 text-3xl font-black text-neutral-950 sm:text-4xl">{{ topic_name }}</h1>
+    <p class="mt-3 text-sm font-semibold text-neutral-600 sm:text-base">{{ _("Watch the video to prepare for this topic, then start the quiz.") }}</p>
+
+    <div class="mt-7 overflow-hidden rounded-2xl bg-neutral-950">
+      <div class="aspect-video">
+        <iframe
+          class="h-full w-full"
+          src="{{ video_url }}"
+          title="{{ _('Learning video') }}: {{ topic_name }}"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="mt-7 flex flex-col-reverse items-center justify-between gap-4 sm:flex-row">
+      <a href="{{ url_for('quiz_board') }}" class="btn-nav inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-extrabold shadow-md">
+        <span aria-hidden="true">&larr;</span>{{ _("Back to topics") }}
+      </a>
+      <form method="post" action="{{ url_for('quiz_start', topic_id=topic_id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="btn-start text-sm sm:text-base">{{ _("Start Quiz") }}</button>
+      </form>
+    </div>
+  </section>
+</main>
+{% endblock %}

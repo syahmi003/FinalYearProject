@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Terms and Conditions / Terma dan Syarat") }} · CyberAware{% endblock %}
+
+{% block content %}
+<main class="flex flex-1 flex-col items-center px-4 py-10">
+  <article class="w-full max-w-2xl rounded-[28px] bg-white px-7 py-10 shadow-[0_24px_60px_rgba(40,10,80,0.25)] sm:px-10">
+    <p class="text-sm font-bold text-violet-500">CyberAware</p>
+    <section lang="en" {% if language == "ms" %}hidden{% endif %}>
+      <h1 class="mt-2 text-4xl font-black">Terms and Conditions</h1>
+      <p class="mt-4 text-sm font-semibold leading-relaxed text-neutral-600">By creating an account, you agree to these rules for using this student project.</p>
+
+      <h2 class="mt-8 text-lg font-black">What this app is</h2>
+      <p class="mt-3 text-sm font-semibold leading-relaxed text-neutral-700">CyberAware is a cybersecurity awareness quiz for learning. It is not a professional certification, and it does not qualify you for a job or a licence.</p>
+
+      <h2 class="mt-8 text-lg font-black">The certificate</h2>
+      <p class="mt-3 text-sm font-semibold leading-relaxed text-neutral-700">A certificate means you passed this app’s quizzes: the topic assessment at the required score, and Improve My Skill with all 5 answers correct. The name printed on it is the full name you entered when you registered.</p>
+
+      <h2 class="mt-8 text-lg font-black">Your account</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-5 text-sm font-semibold leading-relaxed text-neutral-700">
+        <li>The account is personal. Do not share it.</li>
+        <li>Give a true full name, username, and email.</li>
+        <li>Your answers and scores are stored so the app can mark the quizzes and issue the certificate.</li>
+      </ul>
+    </section>
+
+    <section lang="ms" class="mt-10 border-t border-violet-100 pt-8" {% if language != "ms" %}hidden{% endif %}>
+      <h1 class="text-3xl font-black text-violet-800">Terma dan Syarat</h1>
+      <p class="mt-4 text-sm font-semibold leading-relaxed text-neutral-600">Dengan mewujudkan akaun, anda bersetuju untuk mematuhi peraturan penggunaan projek pelajar ini.</p>
+
+      <h2 class="mt-8 text-lg font-black">Perihal aplikasi ini</h2>
+      <p class="mt-3 text-sm font-semibold leading-relaxed text-neutral-700">CyberAware ialah kuiz pembelajaran kesedaran keselamatan siber. Ia bukan pensijilan profesional dan tidak melayakkan anda untuk sesuatu pekerjaan atau lesen.</p>
+
+      <h2 class="mt-8 text-lg font-black">Sijil</h2>
+      <p class="mt-3 text-sm font-semibold leading-relaxed text-neutral-700">Sijil menunjukkan bahawa anda telah lulus kuiz dalam aplikasi ini: penilaian topik dengan markah yang ditetapkan dan Improve My Skill dengan kesemua 5 jawapan yang betul. Nama yang dicetak pada sijil ialah nama penuh yang anda masukkan semasa pendaftaran.</p>
+
+      <h2 class="mt-8 text-lg font-black">Akaun anda</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-5 text-sm font-semibold leading-relaxed text-neutral-700">
+        <li>Akaun ini adalah untuk kegunaan peribadi. Jangan berkongsi akaun anda.</li>
+        <li>Berikan nama penuh, nama pengguna dan alamat e-mel yang benar.</li>
+        <li>Jawapan dan markah anda disimpan supaya aplikasi boleh menyemak kuiz dan mengeluarkan sijil.</li>
+      </ul>
+    </section>
+  </article>
+  <div class="mt-6 w-full max-w-2xl">
+    <a href="{{ url_for('landing') }}" class="btn-nav inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-extrabold shadow-md">
+      <span aria-hidden="true">&larr;</span>{{ _("Back to Home") }}
+    </a>
+  </div>
+</main>
+{% endblock %}

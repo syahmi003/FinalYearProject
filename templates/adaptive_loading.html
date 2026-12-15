@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Improve My Skill") }} · CyberAware{% endblock %}
+
+{% block content %}
+<main id="adaptive-generation-status" class="flex flex-1 flex-col items-center px-4 py-8 text-center" aria-busy="true">
+  <div class="w-full max-w-5xl">
+    <h1 class="text-4xl font-black tracking-tight text-white sm:text-5xl">{{ _("PRACTICE") }}</h1>
+    <p id="adaptive-generation-message" class="mt-3 text-sm font-bold text-white sm:text-base" role="status" aria-live="polite">{{ _("Preparing personalized practice questions…") }}</p>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <p class="mx-auto mt-5 w-fit rounded-2xl bg-white px-4 py-3 text-sm font-bold text-rose-700" role="alert">{{ _(messages[0]) }}</p>
+      {% endif %}
+    {% endwith %}
+
+    <div id="adaptive-generation-skeleton" class="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-12" aria-hidden="true">
+      <div class="flex items-center">
+        <div class="w-full rounded-[28px] bg-white px-7 py-9 shadow-[0_18px_50px_rgba(49,16,110,0.18)] sm:px-10 sm:py-11">
+          <div class="mx-auto h-3 w-20 animate-pulse rounded-full bg-violet-200 motion-reduce:animate-none"></div>
+          <div class="mx-auto mt-5 h-5 w-4/5 animate-pulse rounded-full bg-violet-100 motion-reduce:animate-none"></div>
+          <div class="mx-auto mt-3 h-5 w-3/5 animate-pulse rounded-full bg-violet-100 motion-reduce:animate-none"></div>
+        </div>
+      </div>
+      <div class="flex flex-col justify-center gap-3.5">
+        {% for _ in range(4) %}
+          <div class="flex items-center gap-3 rounded-full bg-white px-3 py-2 shadow-[0_10px_24px_rgba(36,8,84,0.12)]">
+            <span class="h-11 w-11 shrink-0 animate-pulse rounded-full bg-violet-200 motion-reduce:animate-none"></span>
+            <span class="h-3 w-full animate-pulse rounded-full bg-violet-100 motion-reduce:animate-none"></span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <p id="adaptive-generation-error" class="mx-auto mt-6 hidden max-w-xl rounded-2xl bg-white px-4 py-3 text-sm font-bold text-rose-700" role="alert"></p>
+    <form id="adaptive-generation-form" method="post" action="{{ generate_url }}" class="mt-6">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button id="adaptive-generation-button" type="submit" class="btn-solid rounded-full px-7 py-3 text-sm font-extrabold">{{ _("Generate practice questions") }}</button>
+    </form>
+  </div>
+</main>
+<script nonce="{{ csp_nonce }}">
+  const generationForm = document.getElementById("adaptive-generation-form");
+  const generationStatus = document.getElementById("adaptive-generation-status");
+  const generationMessage = document.getElementById("adaptive-generation-message");
+  const generationSkeleton = document.getElementById("adaptive-generation-skeleton");
+  const generationError = document.getElementById("adaptive-generation-error");
+  const generationButton = document.getElementById("adaptive-generation-button");
+
+  async function generateAdaptiveQuestions() {
+    if (generationForm.dataset.pending === "true") return;
+    generationForm.dataset.pending = "true";
+    generationStatus.setAttribute("aria-busy", "true");
+    generationMessage.textContent = {{ _("Preparing personalized practice questions…")|tojson }};
+    generationError.hidden = true;
+    generationSkeleton.style.display = "";
+    generationButton.disabled = true;
+    generationButton.hidden = true;
+
+    try {
+      const response = await fetch(generationForm.action, {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        body: new URLSearchParams(new FormData(generationForm)),
+        credentials: "same-origin"
+      });
+      if (response.redirected) {
+        window.location.assign(response.url);
+        return;
+      }
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error({{ _("The server returned an unexpected response. Refresh the page and try again.")|tojson }});
+      }
+      if (!response.ok || !result || typeof result.redirect_url !== "string") {
+        const message = result && typeof result.error === "string"
+          ? result.error
+          : {{ _("Practice questions could not be prepared. Please try again.")|tojson }};
+        throw new Error(message);
+      }
+      window.location.assign(result.redirect_url);
+    } catch (error) {
+      generationForm.dataset.pending = "false";
+      generationStatus.setAttribute("aria-busy", "false");
+      generationMessage.textContent = {{ _("Practice questions could not be prepared.")|tojson }};
+      generationSkeleton.style.display = "none";
+      generationError.textContent = error instanceof Error
+        ? error.message
+        : {{ _("Practice questions could not be prepared. Please try again.")|tojson }};
+      generationError.hidden = false;
+      generationButton.disabled = false;
+      generationButton.hidden = false;
+      generationButton.textContent = {{ _("Try again")|tojson }};
+    }
+  }
+
+  generationForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    generateAdaptiveQuestions();
+  });
+  generationForm.requestSubmit();
+</script>
+{% endblock %}

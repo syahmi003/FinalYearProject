@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Login") }} · CyberAware{% endblock %}
+
+{% block content %}
+<main class="flex flex-1 items-center justify-center px-4 py-10">
+  <section class="w-full max-w-md rounded-[28px] bg-white px-7 py-10 shadow-[0_24px_60px_rgba(40,10,80,0.25)] sm:px-9">
+    <h1 class="text-center text-3xl font-black">{{ _("Login") }}</h1>
+    <p class="mt-2 text-center text-sm font-semibold text-neutral-500">{{ _("Sign in to start the assessment.") }}</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <p class="mt-5 rounded-2xl bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700">{{ _(messages[0]) }}</p>
+      {% endif %}
+    {% endwith %}
+
+    {% if login_locked_seconds %}
+      <p class="mt-3 text-center text-sm font-bold text-rose-700" role="status" aria-live="polite">
+        <span id="login-lockout-countdown">{{ _("You can try again in") }} <span id="login-lockout-time"></span>.</span>
+        <span id="login-lockout-ready" hidden>{{ _("You can try again now.") }}</span>
+      </p>
+      <script nonce="{{ csp_nonce }}">
+        (() => {
+          const countdown = document.getElementById("login-lockout-countdown");
+          const timeDisplay = document.getElementById("login-lockout-time");
+          const readyMessage = document.getElementById("login-lockout-ready");
+          const deadline = Date.now() + {{ login_locked_seconds|tojson }} * 1000;
+
+          function updateCountdown() {
+            const secondsLeft = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+            const minutes = Math.floor(secondsLeft / 60);
+            const seconds = secondsLeft % 60;
+            timeDisplay.textContent = `${minutes}:${String(seconds).padStart(2, "0")}`;
+
+            if (secondsLeft === 0) {
+              countdown.hidden = true;
+              readyMessage.hidden = false;
+              return;
+            }
+            window.setTimeout(updateCountdown, 1000);
+          }
+
+          updateCountdown();
+        })();
+      </script>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('login') }}" class="mt-7 space-y-5">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div>
+        <label for="identity" class="mb-2 block text-sm font-bold text-neutral-700">{{ _("Username or email") }}</label>
+        <input
+          id="identity"
+          name="identity"
+          type="text"
+          required
+          autocomplete="username"
+          value="{{ request.form.get('identity', '') }}"
+          placeholder="you@example.com"
+          class="w-full rounded-2xl border-2 border-violet-100 bg-violet-50/50 px-4 py-3 font-semibold outline-none transition focus:border-violet-500 focus:bg-white"
+        >
+      </div>
+      <div>
+        <label for="password" class="mb-2 block text-sm font-bold text-neutral-700">{{ _("Password") }}</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          required
+          autocomplete="current-password"
+          placeholder="{{ _('Your password') }}"
+          class="w-full rounded-2xl border-2 border-violet-100 bg-violet-50/50 px-4 py-3 font-semibold outline-none transition focus:border-violet-500 focus:bg-white"
+        >
+      </div>
+      <p class="-mt-2 text-right text-sm font-semibold">
+        <a href="{{ url_for('forgot_password') }}" class="font-extrabold text-violet-600 hover:text-violet-800">{{ _("Forgot password?") }}</a>
+      </p>
+      <button type="submit" class="btn-solid w-full rounded-full px-6 py-3.5 text-base font-extrabold">{{ _("Log in") }}</button>
+    </form>
+
+    <p class="mt-6 text-center text-sm font-semibold text-neutral-500">
+      {{ _("New here?") }}
+      <a href="{{ url_for('register') }}" class="font-extrabold text-violet-600 hover:text-violet-800">{{ _("Create an account") }}</a>
+    </p>
+  </section>
+</main>
+{% endblock %}

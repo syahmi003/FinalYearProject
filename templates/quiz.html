@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Quiz") }} · CyberAware{% endblock %}
+
+{% block decorations %}
+<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+  <div class="absolute -left-24 -top-16 h-64 w-[22rem] rounded-[42%_58%_62%_38%] bg-white/15"></div>
+  <div class="absolute -bottom-28 -right-16 h-80 w-[30rem] rounded-[48%_42%_36%_64%] bg-[#5b34d6]/25"></div>
+  <div class="absolute bottom-16 left-[6%] h-28 w-52 rounded-[50%] bg-white/10"></div>
+</div>
+{% endblock %}
+
+{% block content %}
+<main class="flex flex-1 flex-col">
+  <div class="px-4 pt-2 text-center">
+    <h1 class="text-5xl font-black tracking-tight text-white sm:text-6xl md:text-7xl">{{ _(heading|default("QUIZ TIME")) }}</h1>
+    <p class="mt-3 text-sm font-bold text-white sm:text-base">{{ topic_name }} · {{ index + 1 }} / {{ total }}</p>
+    <div class="mx-auto mt-4 h-1.5 w-48 overflow-hidden rounded-full bg-white/25 sm:w-64">
+      <div class="h-full rounded-full bg-white" style="width: {{ progress }}%"></div>
+    </div>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <p class="mx-auto mt-4 w-fit rounded-full bg-white px-4 py-1.5 text-sm font-bold text-neutral-950">{{ _(messages[0]) }}</p>
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <div class="flex flex-1 px-4 py-8 sm:px-8 lg:px-12 {% if explanations %}items-start{% else %}items-center{% endif %}">
+    <div class="relative mx-auto grid w-full max-w-5xl gap-10 lg:grid-cols-2 lg:gap-16 {% if explanations %}items-start{% else %}items-center{% endif %}">
+      <div class="relative mx-auto w-full max-w-xl">
+        <div class="rounded-[28px] bg-white px-7 py-9 text-center shadow-[0_18px_50px_rgba(49,16,110,0.18)] sm:px-10 sm:py-11">
+          <p class="text-sm font-bold text-violet-500">{{ _("Question") }}</p>
+          <p class="mx-auto mt-3 w-fit rounded-full bg-violet-100 px-3 py-1 text-xs font-extrabold text-violet-700">{{ topic_name }}</p>
+          <h2 class="mt-4 text-lg font-extrabold leading-snug text-neutral-950 sm:text-2xl">{{ prompt }}</h2>
+        </div>
+        <span class="absolute right-0 top-1/2 hidden h-5 w-5 -translate-y-1/2 translate-x-1/2 rotate-45 bg-white lg:block"></span>
+        <span class="absolute bottom-0 left-1/2 h-5 w-5 -translate-x-1/2 translate-y-1/2 rotate-45 bg-white lg:hidden"></span>
+      </div>
+
+      {% if explanations %}
+        <div class="mx-auto flex w-full max-w-xl flex-col gap-3.5" aria-live="polite">
+          <p class="text-sm font-bold text-white">
+            {% if selected == correct_letter %}
+              {{ _("You chose {selected}. That answer is correct.").format(selected=selected) }}
+            {% else %}
+              {{ _("You chose {selected}. The correct answer is {correct}.").format(selected=selected, correct=correct_letter) }}
+            {% endif %}
+          </p>
+          {% for letter, text in options.items() %}
+            <div class="rounded-[24px] bg-white px-4 py-3 text-left shadow-[0_10px_24px_rgba(36,8,84,0.12)] {% if letter == correct_letter %}ring-2 ring-emerald-500{% elif letter == selected %}ring-2 ring-rose-400{% endif %}">
+              <div class="flex items-start gap-3">
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#7c5cfc] text-sm font-black text-white">{{ letter }}</span>
+                <div class="min-w-0 flex-1 py-0.5">
+                  <p class="text-sm font-bold leading-snug text-neutral-950 sm:text-[15px]">{{ text }}</p>
+                  <p class="mt-1 text-xs font-extrabold {% if letter == correct_letter %}text-emerald-600{% elif letter == selected %}text-rose-600{% else %}text-violet-500{% endif %}">
+                    {% if letter == selected and letter == correct_letter %}
+                      {{ _("Your answer · Correct") }}
+                    {% elif letter == correct_letter %}
+                      {{ _("Correct answer") }}
+                    {% elif letter == selected %}
+                      {{ _("Your answer") }}
+                    {% else %}
+                      {{ _("Answer {letter}").format(letter=letter) }}
+                    {% endif %}
+                  </p>
+                  <p class="mt-1.5 text-sm font-medium leading-relaxed text-neutral-600">{{ explanations[letter] }}</p>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <form method="post" action="{{ select_url }}" class="mx-auto flex w-full max-w-xl flex-col gap-3.5">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="index" value="{{ index }}">
+          {% for letter, text in options.items() %}
+            <button
+              type="submit"
+              name="choice"
+              value="{{ letter }}"
+              class="option-btn flex w-full items-center gap-3 rounded-full py-1.5 pl-1.5 pr-5 text-left {% if selected == letter %}is-selected{% endif %}"
+              aria-pressed="{{ 'true' if selected == letter else 'false' }}"
+            >
+              <span class="option-badge grid h-11 w-11 shrink-0 place-items-center rounded-full text-sm font-black">{{ letter }}</span>
+              <span class="py-1.5 text-sm font-bold leading-snug sm:text-[15px]">{{ text }}</span>
+            </button>
+          {% endfor %}
+        </form>
+      {% endif %}
+
+    </div>
+  </div>
+
+  <div class="flex items-center justify-between gap-4 px-4 pb-8 sm:px-8 lg:px-12">
+    <div class="flex flex-col items-start gap-2">
+      <a href="{{ url_for('quiz_board') }}" class="btn-nav inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-extrabold shadow-md">
+        <span aria-hidden="true">&larr;</span>{{ _("Back to topics") }}
+      </a>
+      {% if index == 0 %}
+        <button type="button" class="cursor-not-allowed rounded-full bg-white/45 px-5 py-2.5 text-sm font-extrabold text-black/40" disabled>&lt; {{ _("Prev Question") }}</button>
+      {% else %}
+        <form method="post" action="{{ prev_url }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="index" value="{{ index }}">
+          <button type="submit" class="btn-nav rounded-full px-5 py-2.5 text-sm font-extrabold shadow-md">&lt; {{ _("Prev Question") }}</button>
+        </form>
+      {% endif %}
+    </div>
+
+    <form method="post" action="{{ next_url }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="index" value="{{ index }}">
+      <button type="submit" class="btn-nav rounded-full px-5 py-2.5 text-sm font-extrabold shadow-md">{{ _("Next Question >") }}</button>
+    </form>
+  </div>
+</main>
+{% endblock %}

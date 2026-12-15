@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Certificate") }} · CyberAware{% endblock %}
+
+{% block decorations %}
+<div class="cert-hide-print pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+  <div class="absolute -left-24 -top-16 h-64 w-[22rem] rounded-[42%_58%_62%_38%] bg-white/15"></div>
+  <div class="absolute -bottom-28 -right-16 h-80 w-[30rem] rounded-[48%_42%_36%_64%] bg-[#5b34d6]/25"></div>
+</div>
+{% endblock %}
+
+{% block content %}
+<style nonce="{{ csp_nonce }}">
+  @media print {
+    body {
+      background: #fff !important;
+      background-image: none !important;
+    }
+
+    header,
+    .cert-hide-print {
+      display: none !important;
+    }
+
+    body,
+    body > .relative {
+      min-height: 0 !important;
+    }
+
+    .certificate-sheet {
+      box-shadow: none !important;
+      margin: 0 auto;
+    }
+  }
+</style>
+<main class="flex flex-1 flex-col items-center justify-center px-4 py-10">
+  <article class="certificate-sheet w-full max-w-2xl rounded-[28px] border border-violet-100 bg-white px-8 py-10 text-center shadow-[0_24px_60px_rgba(40,10,80,0.25)] sm:px-12 sm:py-12">
+    <p class="text-sm font-bold uppercase tracking-[0.22em] text-violet-500">CyberAware</p>
+    <h1 class="mt-3 text-4xl font-black tracking-tight">{{ _("Certificate of Completion") }}</h1>
+    <p class="mt-8 text-sm font-semibold text-neutral-500">{{ _("This certifies that") }}</p>
+    <p class="mt-2 text-3xl font-black">{{ certificate.full_name }}</p>
+    <p class="mx-auto mt-4 max-w-md text-sm font-semibold leading-relaxed text-neutral-600">{{ _("has completed the cybersecurity awareness assessment covering") }}</p>
+    <ul class="mt-4 flex flex-wrap justify-center gap-2">
+      {% for topic in topics %}
+        <li class="rounded-full bg-violet-50 px-3 py-1.5 text-xs font-extrabold text-violet-800">{{ topic }}</li>
+      {% endfor %}
+    </ul>
+    <dl class="mt-8 grid gap-3 text-left sm:grid-cols-2">
+      <div class="rounded-2xl bg-violet-50 px-4 py-3">
+        <dt class="text-xs font-extrabold uppercase tracking-wide text-violet-500">{{ _("Initial quiz") }}</dt>
+        <dd class="mt-1 text-2xl font-black">{{ certificate.quiz_score }}<span class="text-lg text-violet-500">/{{ certificate.quiz_total }}</span></dd>
+      </div>
+      <div class="rounded-2xl bg-violet-50 px-4 py-3">
+        <dt class="text-xs font-extrabold uppercase tracking-wide text-violet-500">{{ _("Improve My Skill") }}</dt>
+        <dd class="mt-1 text-2xl font-black">{{ certificate.adaptive_score }}<span class="text-lg text-violet-500">/{{ certificate.adaptive_total }}</span></dd>
+      </div>
+    </dl>
+    <p class="mt-8 text-sm font-semibold text-neutral-500">{{ _("Issued {date}").format(date=certificate.issued_on) }}</p>
+  </article>
+  <div class="cert-hide-print mt-6 w-full max-w-2xl">
+    <div class="text-center">
+      <button id="print-certificate" type="button" class="btn-solid rounded-full px-8 py-3 text-sm font-extrabold">{{ _("Print / Save as PDF") }}</button>
+    </div>
+    <a href="{{ url_for('landing') }}" class="btn-nav mt-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-extrabold shadow-md">
+      <span aria-hidden="true">&larr;</span>{{ _("Back to dashboard") }}
+    </a>
+  </div>
+</main>
+<script nonce="{{ csp_nonce }}">
+  document.getElementById("print-certificate").addEventListener("click", () => window.print());
+</script>
+{% endblock %}

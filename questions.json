@@ -1,0 +1,459 @@
+{
+    "topics": [
+      {
+        "topic_id": 1,
+        "topic_name": "CyberBullying",
+        "questions": [
+          {
+            "question_number": 1,
+            "question": "You see a classmate being repeatedly made fun of in a class group chat. What is the most effective and responsible way to handle this?",
+            "options": {
+              "A": "Join in to avoid becoming a target yourself.",
+              "B": "Ignore it; it's just online joking.",
+              "C": "Take screenshots for evidence, leave the chat, and report it to a trusted adult or school authority.",
+              "D": "Message the bullies privately and threaten them."
+            },
+            "answer": "C",
+            "explanations": {
+              "A": "Incorrect. Joining in makes you part of the problem and an active participant in cyberbullying.",
+              "B": "Incorrect. Ignoring the behavior allows the bullying to continue and leaves the victim without support.",
+              "C": "Correct! Documenting the abuse and involving a trusted authority is the safest and most effective way to stop it.",
+              "D": "Incorrect. Threatening the bullies can easily escalate the situation and get you in trouble as well."
+            }
+          },
+          {
+            "question_number": 2,
+            "question": "Which of the following is considered 'Doxing,' a severe form of cyberbullying?",
+            "options": {
+              "A": "Unfollowing someone on Instagram.",
+              "B": "Posting a disagreement about a movie in a comment section.",
+              "C": "Publishing someone's private home address and phone number online without their consent.",
+              "D": "Using a sarcastic meme in a chat."
+            },
+            "answer": "C",
+            "explanations": {
+              "A": "Incorrect. Unfollowing someone is a normal action to curate your social media feed, not doxing.",
+              "B": "Incorrect. Having a difference of opinion is a normal online discussion, as long as it stays respectful.",
+              "C": "Correct! Doxing is the malicious act of publicly revealing someone's private, sensitive information without their permission.",
+              "D": "Incorrect. While sarcasm can sometimes be rude, it does not involve exposing someone's sensitive personal information."
+            }
+          },
+          {
+            "question_number": 3,
+            "question": "If you receive an anonymous, hurtful message on a social media app, what is the best first step?",
+            "options": {
+              "A": "Reply with an angry message to show you aren't afraid.",
+              "B": "Use the app's built-in tools to block the user and report the message.",
+              "C": "Post the message publicly so your friends can defend you.",
+              "D": "Delete the app completely."
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. Replying often gives bullies the reaction and attention they are looking for, which can escalate the conflict.",
+              "B": "Correct! Using the platform's safety tools is the best way to protect yourself and alert administrators to bad behavior.",
+              "C": "Incorrect. Making the message public can invite more drama or lead to further harassment.",
+              "D": "Incorrect. While taking a screen break is healthy, deleting the app doesn't address the bully or help the platform remove their account."
+            }
+          },
+          {
+            "question_number": 4,
+            "question": "If you receive an embarrassing photo of a classmate and decide to forward it to your friends, what role are you playing in this situation?",
+            "options": {
+              "A": "A passive bystander, because you didn't take the photo yourself.",
+              "B": "A participant in cyberbullying, because sharing it spreads the harm.",
+              "C": "A supportive friend, because you are just keeping your group chat informed.",
+              "D": "An upstander, because you are raising awareness about the photo."
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. A bystander simply sees the bullying happen and does nothing. By actively clicking 'forward' or 'share,' you are taking action to spread embarrassment.",
+              "B": "Correct! Even if you didn't start the rumor or take the photo yourself, forwarding harmful content amplifies the damage and makes you an active participant in the cyberbullying cycle.",
+              "C": "Incorrect. Spreading someone's private or embarrassing moments is harmful behavior, not a friendly update.",
+              "D": "Incorrect. An upstander would delete the photo, offer support to the victim, and report the bully. Sharing the photo just makes the situation much worse."
+            }
+          },
+          {
+            "question_number": 5,
+            "question": "How can you be an 'upstander' instead of a 'bystander' when you witness cyberbullying?",
+            "options": {
+              "A": "Quietly reading the comments but not engaging.",
+              "B": "Sending a supportive private message to the person being bullied and encouraging them to seek help.",
+              "C": "Liking the hurtful comments so you blend in.",
+              "D": "Confronting the bully aggressively in public comments."
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. Doing nothing makes you a bystander and does not help the victim.",
+              "B": "Correct! Reaching out privately shows the victim they aren't alone and is a safe, effective way to be an upstander.",
+              "C": "Incorrect. Liking hurtful comments actively encourages the bully and worsens the situation for the victim.",
+              "D": "Incorrect. Fighting back aggressively can worsen the situation and turn it into a public shouting match."
+            }
+          }
+        ]
+      },
+      {
+        "topic_id": 2,
+        "topic_name": "Online Grooming",
+        "questions": [
+          {
+            "question_number": 1,
+            "question": "Someone you only know from an online gaming server starts asking personal questions like what school you go to and if your parents are home. What should you do?",
+            "options": {
+              "A": "Tell them, but give a fake school name just in case.",
+              "B": "Stop talking to them immediately, block them, and tell a trusted adult.",
+              "C": "Ask them the same questions back to see if they are telling the truth.",
+              "D": "Keep chatting, but just change the subject."
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. Any engagement keeps the line of communication open with a potentially dangerous person.",
+              "B": "Correct! Cutting off contact immediately and telling a trusted adult is the safest way to handle invasive questions from strangers.",
+              "C": "Incorrect. Engaging with them gives them more opportunities to manipulate you or lie to you.",
+              "D": "Incorrect. The person will likely keep trying to steer the conversation back to gathering your personal information later."
+            }
+          },
+          {
+            "question_number": 2,
+            "question": "What is a common tactic online predators use to build trust with younger users?",
+            "options": {
+              "A": "Immediately asking for money.",
+              "B": "Pretending to share their interests, listening to their problems, and offering 'gifts' like game credits.",
+              "C": "Sending links to educational websites.",
+              "D": "Using formal, professional language."
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. Predators usually try to gain your trust first before making demands.",
+              "B": "Correct! Predators manipulate targets by acting like a close friend, listening to problems, and buying gifts to create a false emotional bond.",
+              "C": "Incorrect. Predators are looking to build a personal, emotional connection, not tutor you in schoolwork.",
+              "D": "Incorrect. They typically use casual, friendly language to seem relatable and non-threatening."
+            }
+          },
+          {
+            "question_number": 3,
+            "question": "An online friend you've never met in person asks you to move your conversation from a public game chat to a private, encrypted messaging app. Why is this a red flag?",
+            "options": {
+              "A": "Private apps use too much phone data.",
+              "B": "Predators often try to isolate you in private chats where others can't see the conversation or intervene.",
+              "C": "The encrypted app might have worse emojis.",
+              "D": "Public chats are actually more dangerous."
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. Data usage has nothing to do with why moving to a private app is a major security red flag.",
+              "B": "Correct! Predators try to move conversations away from moderated public spaces so they can manipulate you without other people seeing or stopping them.",
+              "C": "Incorrect. The true danger lies in the lack of moderation and visibility, not app features.",
+              "D": "Incorrect. Public or moderated chats are generally safer because inappropriate behavior can be spotted and reported by others."
+            }
+          },
+          {
+            "question_number": 4,
+            "question": "Why is it dangerous to accept friend requests from 'friends of friends' whom you don't actually know in real life?",
+            "options": {
+              "A": "It makes your timeline too cluttered.",
+              "B": "Fake profiles often use mutual friends to seem legitimate and gain access to your private information.",
+              "C": "You might have to like their posts.",
+              "D": "The social media algorithm will get confused."
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. While it might clutter your feed, the real danger is exposing your private information.",
+              "B": "Correct! Predators often add people you know to make their fake profile look legitimate and trick you into accepting their request.",
+              "C": "Incorrect. The risk is about your physical safety and privacy, not social media obligations.",
+              "D": "Incorrect. Your personal safety and data privacy are the main concerns here."
+            }
+          },
+          {
+            "question_number": 5,
+            "question": "What is the safest rule for sharing pictures with someone you only know online?",
+            "options": {
+              "A": "Only send pictures that disappear after a few seconds.",
+              "B": "Only send pictures if they send one first.",
+              "C": "Never send pictures, especially personal ones, as you can never be sure who is actually on the other end.",
+              "D": "Only send pictures if your account is private."
+            },
+            "answer": "C",
+            "explanations": {
+              "A": "Incorrect. Disappearing photos can easily be screen-recorded or screenshotted by the other person without you knowing.",
+              "B": "Incorrect. A predator can easily send a fake photo they found on the internet to trick you.",
+              "C": "Correct! You can never be 100% sure who is on the other end, and once a photo is sent, you lose control over who sees or saves it.",
+              "D": "Incorrect. A private account doesn't protect you if you are directly messaging a photo to someone you don't actually know."
+            }
+          }
+        ]
+      },
+      {
+        "topic_id": 3,
+        "topic_name": "Phishing",
+        "questions": [
+          {
+            "question_number": 1,
+            "question": "You receive an urgent email saying your Spotify account will be suspended in 24 hours unless you click a link and 'verify your payment details.' The email has a few typos. What is this likely an example of?",
+            "options": {
+              "A": "A legitimate billing error.",
+              "B": "Phishing.",
+              "C": "Malware.",
+              "D": "Identity Theft."
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. Legitimate companies rarely use urgent, threatening language or have multiple typos in their official communications.",
+              "B": "Correct! Urgent language, threats of account suspension, and typos are classic signs of a phishing attempt to steal your login or credit card data.",
+              "C": "Incorrect. Malware is malicious software, whereas this is a deceptive message trying to trick you into giving up information.",
+              "D": "Incorrect. While falling for a phishing scam can lead to identity theft, the deceptive email itself is called a phishing attack."
+            }
+          },
+          {
+            "question_number": 2,
+            "question": "You get a text message (SMS) claiming you won a free iPhone and need to click a link to claim it. What is this specific type of attack called?",
+            "options": {
+              "A": "Vishing",
+              "B": "Smishing",
+              "C": "Pharming",
+              "D": "Doxing"
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. Vishing stands for 'voice phishing' and happens over phone calls.",
+              "B": "Correct! Smishing is a specific type of phishing attack sent via SMS or text messages.",
+              "C": "Incorrect. Pharming is a cyberattack where malicious code redirects you to a fake website without your knowledge.",
+              "D": "Incorrect. Doxing is the act of publishing someone's private information online."
+            }
+          },
+          {
+            "question_number": 3,
+            "question": "Before clicking a link in an email, what is a simple way to check if it's safe on a computer?",
+            "options": {
+              "A": "Click it quickly and close the tab if it looks bad.",
+              "B": "Hover your mouse over the link without clicking to see the actual URL destination.",
+              "C": "Forward the email to a friend to see if they click it.",
+              "D": "Reply to the email and ask if the link is safe."
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. Clicking a malicious link, even for a second, can immediately trigger a malware download or confirm to hackers that your email is active.",
+              "B": "Correct! Hovering your mouse over the link reveals the actual web address (URL) it goes to, letting you check if it matches the real company's website.",
+              "C": "Incorrect. Forwarding a dangerous link puts your friend's digital security at risk.",
+              "D": "Incorrect. Replying lets the scammer know your email is active and gives them a reason to target you more."
+            }
+          },
+          {
+            "question_number": 4,
+            "question": "Which of these is a major 'red flag' that an email is a phishing attempt?",
+            "options": {
+              "A": "It uses your correct name.",
+              "B": "It comes from an address like support-team@paypa1-security.com instead of paypal.com.",
+              "C": "It includes a company logo.",
+              "D": "It has a polite tone."
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. Scammers can easily find your name online or buy it from data leaks, so seeing your name doesn't mean the email is safe.",
+              "B": "Correct! Scammers often use email addresses that look slightly wrong (like swapping an 'l' for a '1') to impersonate real companies.",
+              "C": "Incorrect. Anyone can copy and paste a company's logo from the internet into an email.",
+              "D": "Incorrect. Scammers often write very politely to seem professional and gain your trust."
+            }
+          },
+          {
+            "question_number": 5,
+            "question": "Why shouldn't you use the phone number provided inside a suspicious email to call and check if it's real?",
+            "options": {
+              "A": "It might be an international number.",
+              "B": "Phishers often set up fake call centers; you should independently look up the company's real number on their official website.",
+              "C": "Calling takes too much time.",
+              "D": "They won't answer the phone."
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. While it might be international, the real danger is who is answering the phone.",
+              "B": "Correct! Scammers often set up fake customer service centers to trick you into giving them access to your account over the phone.",
+              "C": "Incorrect. The issue is security, not convenience.",
+              "D": "Incorrect. They want you to call so they can manipulate you directly!"
+            }
+          }
+        ]
+      },
+      {
+        "topic_id": 4,
+        "topic_name": "Identity Theft",
+        "questions": [
+          {
+            "question_number": 1,
+            "question": "Which of the following pieces of information is considered Personally Identifiable Information (PII) and should NOT be shared publicly on social media?",
+            "options": {
+              "A": "Your favorite band.",
+              "B": "Your full birthdate and home address.",
+              "C": "The city you live in.",
+              "D": "A picture of your dog."
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. Your music taste is safe to share and cannot be used to steal your identity.",
+              "B": "Correct! This is Personally Identifiable Information (PII) that hackers can use to answer security questions, bypass bank verifications, or impersonate you.",
+              "C": "Incorrect. Your city is broad public information, though you still shouldn't share your exact real-time location.",
+              "D": "Incorrect. Pet pictures are generally safe to share (unless your pet's name is the answer to your security questions!)."
+            }
+          },
+          {
+            "question_number": 2,
+            "question": "What is the primary reason cybercriminals try to steal your identity?",
+            "options": {
+              "A": "To get more followers on their social media accounts.",
+              "B": "To do your homework for you.",
+              "C": "For financial gain, such as opening credit cards in your name or accessing your bank accounts.",
+              "D": "To play pranks on your friends."
+            },
+            "answer": "C",
+            "explanations": {
+              "A": "Incorrect. Hackers are usually looking for something much more valuable than social media clout.",
+              "B": "Incorrect. This is not a real motivation for cybercriminals.",
+              "C": "Correct! Cybercriminals steal identities primarily to commit financial fraud, like opening credit cards or draining bank accounts in your name.",
+              "D": "Incorrect. While friends might play pranks, real cybercriminals steal identities to commit fraud."
+            }
+          },
+          {
+            "question_number": 3,
+            "question": "How does reusing the same password for your school email, Instagram, and bank account increase your risk of identity theft?",
+            "options": {
+              "A": "It makes your computer run slower.",
+              "B": "If a hacker cracks one account, they instantly have the key to access all your other accounts.",
+              "C": "The websites will get confused and lock you out.",
+              "D": "It doesn't increase risk; it's just easier to remember."
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. Your password habits do not affect your computer's processing speed.",
+              "B": "Correct! Reusing passwords means if a hacker gets your password from one website breach, they will try it on all your other accounts to take them over too.",
+              "C": "Incorrect. Websites are separate systems and don't get 'confused' by you having the same password elsewhere.",
+              "D": "Incorrect. While it might be easier to remember, password reuse makes it incredibly easy for hackers to completely ruin your digital life."
+            }
+          },
+          {
+            "question_number": 4,
+            "question": "You notice a post on your social media account that you didn't write, and a friend says you sent them a weird link in a direct message. What likely happened?",
+            "options": {
+              "A": "Your app needs an update.",
+              "B": "Your phone has a virus.",
+              "C": "Your account has been taken over/compromised.",
+              "D": "The app is glitching."
+            },
+            "answer": "C",
+            "explanations": {
+              "A": "Incorrect. Outdated apps might crash, but they don't automatically write posts or send bad links to your friends.",
+              "B": "Incorrect. While possible, the most direct explanation for unauthorized account activity is that the account's login credentials have been compromised.",
+              "C": "Correct! If your account is doing things you didn't authorize, a hacker has likely gained access to your password and taken over your account.",
+              "D": "Incorrect. App glitches do not formulate direct messages containing weird links."
+            }
+          },
+          {
+            "question_number": 5,
+            "question": "What is one of the strongest methods to protect your accounts from being taken over, even if a hacker guesses your password?",
+            "options": {
+              "A": "Changing your profile picture frequently.",
+              "B": "Enabling Multi-Factor Authentication (MFA) or Two-Factor Authentication (2FA).",
+              "C": "Making your password all capital letters.",
+              "D": "Only logging in from home."
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. This has absolutely no effect on your account's login security.",
+              "B": "Correct! Multi-Factor Authentication requires a second step (like a code sent to your phone) to log in, stopping hackers even if they already have your password.",
+              "C": "Incorrect. Using only capital letters actually makes a password much easier for hacking software to guess.",
+              "D": "Incorrect. Hackers can access your accounts from anywhere over the internet, regardless of where your physical computer is located."
+            }
+          }
+        ]
+      },
+      {
+        "topic_id": 5,
+        "topic_name": "Malware & Malicious Downloads",
+        "questions": [
+          {
+            "question_number": 1,
+            "question": "You are trying to download a paid video game for free from an unofficial website. The file ends in .exe instead of being a standard game file. What is the most likely risk?",
+            "options": {
+              "A": "The game will just have bad graphics.",
+              "B": "The file contains malware, such as a Trojan, disguised as the game.",
+              "C": "Your internet provider will charge you more.",
+              "D": "The game will be in a different language."
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. The real risk is to your device's security, not the game's visual quality.",
+              "B": "Correct! 'Free' or pirated versions of paid software often hide malicious programs (like Trojans) inside fake installer files.",
+              "C": "Incorrect. Your ISP charges for data usage, but downloading a specific type of file doesn't trigger extra fees.",
+              "D": "Incorrect. While it might be in another language, the critical danger is a malware infection destroying your computer."
+            }
+          },
+          {
+            "question_number": 2,
+            "question": "What type of malware locks your computer files and demands payment to give you access back?",
+            "options": {
+              "A": "Spyware",
+              "B": "Adware",
+              "C": "Ransomware",
+              "D": "A computer worm"
+            },
+            "answer": "C",
+            "explanations": {
+              "A": "Incorrect. Spyware secretly watches what you do and steals your data; it doesn't usually lock your files.",
+              "B": "Incorrect. Adware spams your screen with annoying pop-up advertisements.",
+              "C": "Correct! Ransomware encrypts your files so you can't open them, and demands you pay a 'ransom' (often in crypto) to get them back.",
+              "D": "Incorrect. A worm is a type of malware that rapidly copies itself across networks, but doesn't necessarily lock files for ransom."
+            }
+          },
+          {
+            "question_number": 3,
+            "question": "Why is it dangerous to plug a random USB flash drive you found on the ground into your laptop?",
+            "options": {
+              "A": "It might be broken and damage your USB port.",
+              "B": "It could be programmed to automatically install malware onto your computer the moment it's connected.",
+              "C": "It might belong to a teacher.",
+              "D": "It will delete all your photos."
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. While physical damage is possible, the cybersecurity risk is far more severe.",
+              "B": "Correct! Hackers often leave infected USB drives in public places hoping someone will plug them in, which automatically installs malware in the background.",
+              "C": "Incorrect. Even if it looks like it belongs to someone you know, it's never safe to plug in an unverified device you found.",
+              "D": "Incorrect. While malware could do this, it's more likely designed to silently steal your passwords or control your computer quietly."
+            }
+          },
+          {
+            "question_number": 4,
+            "question": "You download a free app that claims to change your phone's font, but it asks for permission to access your microphone, camera, and contacts. What should you do?",
+            "options": {
+              "A": "Accept the permissions; all apps need them.",
+              "B": "Deny the permissions and uninstall the app, as it is likely spyware trying to harvest your data.",
+              "C": "Accept them, but cover your camera.",
+              "D": "Only give it access to your contacts."
+            },
+            "answer": "B",
+            "explanations": {
+              "A": "Incorrect. A font app has no legitimate reason to need your camera or microphone to function.",
+              "B": "Correct! Apps that ask for permissions they don't need to function are often disguised spyware trying to secretly harvest your personal data.",
+              "C": "Incorrect. Even if you cover the camera, the app could still record your microphone or steal all the phone numbers in your contacts.",
+              "D": "Incorrect. A font app doesn't need your contacts either; giving it any unnecessary access is a privacy risk."
+            }
+          },
+          {
+            "question_number": 5,
+            "question": "What is the best way to ensure the apps you download to your phone do not contain malware?",
+            "options": {
+              "A": "Only download apps from official sources like the Apple App Store or Google Play Store.",
+              "B": "Download apps from links your friends send you.",
+              "C": "Use third-party app stores because they have more free stuff.",
+              "D": "Download apps that have the most 5-star reviews, regardless of where they are from."
+            },
+            "answer": "A",
+            "explanations": {
+              "A": "Correct! Official stores like Google Play or the Apple App Store scan apps for viruses and security issues before letting users download them.",
+              "B": "Incorrect. Your friend might have accidentally sent you a link to a malicious app, or their account could be hacked by a scammer.",
+              "C": "Incorrect. Third-party stores do not have strict security checks, making it very easy to accidentally download malware.",
+              "D": "Incorrect. Scammers easily buy or use bots to create fake 5-star reviews to trick you into downloading their malicious apps."
+            }
+          }
+        ]
+      }
+    ]
+  }
