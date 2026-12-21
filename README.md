@@ -6,14 +6,13 @@ CyberAware is a web-based cybersecurity awareness learning and assessment app. U
 
 - Account registration, login, profile management, and password reset
 - English and Bahasa Melayu interface and quiz content
-- Five learning topics, each with a lesson video and a five-question quiz
+- Five learning topics, each with a lesson video and a five-question quiz drawn from its active question bank
 - Topic progression: score at least 4 out of 5 to unlock the next topic
 - Quiz results and answer reviews
 - AI-generated personalized practice questions using Google Gemini
 - Completion certificate, printable or savable as a PDF
 - SQLite storage for accounts, quiz attempts, and progress
-- Admin content management for lesson videos and bilingual quiz questions
-- Admin audit log for video and question changes
+- Role-based admin dashboard for content, account management, aggregate metrics, and audit history
 
 Topics include cyberbullying, online grooming, phishing, identity theft, and malware and malicious downloads.
 
@@ -65,6 +64,10 @@ The app loads environment variables from `.env` when available.
 | `MAIL_USERNAME` | SMTP username. |
 | `MAIL_PASSWORD` | SMTP password. |
 | `MAIL_DEFAULT_SENDER` | Sender address for password-reset emails. |
+| `ADMIN_EMAIL` | Optional email for the first admin created by `create-admin`; otherwise the command prompts for it. |
+| `ADMIN_USERNAME` | Optional username for the first admin. |
+| `ADMIN_FULL_NAME` | Optional full name for the first admin. |
+| `ADMIN_PASSWORD` | Optional password for the first admin. Prefer the hidden interactive prompt; if set temporarily, remove it from `.env` after setup. |
 
 Example `.env` for local development:
 
@@ -107,23 +110,40 @@ Create the first admin account from a trusted terminal in the project directory:
 python app.py create-admin
 ```
 
-The reserved administrator email is `cyberawarefyp@gmail.com`.
-
-- If this email already belongs to a regular account, the setup command asks for that account's current password before promoting it.
-- If no account exists, the command asks for an admin username, full name, and password.
+- The command prompts for the admin email, username, full name, and password.
+- If the email already belongs to a regular account, the setup command asks for that account's current password before promoting it.
 - Password input is hidden, and the password is stored as a secure hash.
 - The setup command can create only the first administrator and refuses to run once an admin account exists.
+- Optional `ADMIN_EMAIL`, `ADMIN_USERNAME`, `ADMIN_FULL_NAME`, and `ADMIN_PASSWORD` environment variables can supply setup values. Keep them private and remove `ADMIN_PASSWORD` after setup.
+- Public registration always assigns the `user` role. It never grants admin access based on an email address. Admins can promote other individual accounts from the dashboard.
+- On startup, existing accounts with the legacy `is_admin` flag are migrated to `role = 'admin'`. New users default to `role = 'user'`.
 
 After setup, sign in with the administrator account and choose **Admin** from the menu.
 
-The admin dashboard allows the administrator to:
+The admin dashboard allows administrators to:
 
 - Update the YouTube embed URL used for each topic's learning video.
-- Edit every existing question's English and Bahasa Melayu prompt.
+- Add questions and edit English and Bahasa Melayu prompts.
 - Edit all four options and each answer's explanation in both languages.
-- Change the correct answer.
-- Review the latest 20 admin changes recorded in the database.
+- Change the correct answer and enable/disable questions without deleting historical quiz data. Each topic must retain at least five active questions; quizzes select five from the active bank.
+- View aggregate topic pass rates, account activity, adaptive-practice totals, certificate totals, recent failed-login/lockout counts, and password-reset throttle-key counts.
+- Download anonymized topic pass-rate summary CSV data. It does not contain learner names or email addresses.
+- Suspend/reactivate accounts, promote/demote roles, or permanently delete eligible accounts. Account changes invalidate sessions, and the last active admin cannot be removed.
+- Preview and print/save issued certificates as PDF, or revoke invalid certificates; issued scores cannot be edited.
+- Review accounts inactive for 12 months and manually purge eligible user accounts and linked records after typing the confirmation phrase. This is an admin-triggered review, not an automatic background deletion job.
+- Review recent admin actions and unlock active login lockouts. Login source identifiers are keyed hashes, so raw IP addresses are not displayed or recoverable.
 
-Admin routes require administrator authentication, and video URLs must be valid YouTube embed links. Content changes do not alter the topic structure or rewrite the saved answer reviews of completed quiz attempts.
+Admin routes require an active authenticated account with `role = 'admin'`; other requests receive HTTP 403. Forms retain CSRF protection. Video URLs must be valid YouTube embed links. Password hashes and reset tokens are never shown in the dashboard. Content changes do not rewrite saved answer reviews of completed quiz attempts.
 
 The database is the active content source after initial setup; changing the JSON seed files will not overwrite content edited through the admin area.
+
+### Admin features not yet implemented
+
+The current dashboard is a partial implementation of the proposed admin specification. It does not yet support:
+
+- Editing bilingual topic titles or descriptions.
+- Average-retake and most-missed-question analytics, or reviewing/flagging sample Gemini-generated question sets.
+- Gemini timeout/invalid-JSON error counters or a live API health check. The dashboard only indicates whether `GEMINI_API_KEY` is configured.
+- Displaying actual IP addresses. Login throttling stores keyed identifiers, which are sufficient for unlocking a source but cannot be reversed to reveal its IP.
+
+The dashboard's Gemini indicator must not be interpreted as confirmation that the API is online.

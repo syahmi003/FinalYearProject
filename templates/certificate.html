@@ -799,10 +799,10 @@
 
     <div class="certificate-actions">
 
-        <a href="{{ url_for('landing') }}"
+        <a href="{{ url_for('admin_dashboard') if current_user and current_user.role == 'admin' else url_for('landing') }}"
            class="certificate-back-button">
 
-            &larr; {{ _("Back to dashboard") }}
+            &larr; {{ _("Back to admin") if current_user and current_user.role == "admin" else _("Back to dashboard") }}
 
         </a>
 

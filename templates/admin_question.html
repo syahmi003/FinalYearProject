@@ -1,12 +1,13 @@
 {% extends "base.html" %}
 
-{% block title %}{{ _("Edit question") }} · CyberAware{% endblock %}
+{% set page_title = _("Add question") if question.is_new else _("Edit question") %}
+{% block title %}{{ page_title }} · CyberAware{% endblock %}
 
 {% block content %}
 <main class="flex flex-1 flex-col items-center px-4 py-8 sm:px-6">
   <section class="w-full max-w-5xl rounded-[28px] bg-white px-5 py-7 shadow-[0_24px_60px_rgba(40,10,80,0.25)] sm:px-9 sm:py-10">
     <a href="{{ url_for('admin_dashboard') }}" class="text-sm font-extrabold text-violet-700 underline underline-offset-4">{{ _("Back to admin") }}</a>
-    <h1 class="mt-4 text-3xl font-black text-neutral-950">{{ _("Edit question") }} · {{ _(question.topic_name) }} · {{ question.question_number }}</h1>
+    <h1 class="mt-4 text-3xl font-black text-neutral-950">{{ page_title }} · {{ _(question.topic_name) }} · {{ question.question_number }}</h1>
 
     {% with messages = get_flashed_messages() %}
       {% if messages %}
@@ -72,7 +73,7 @@
 
       <div class="flex flex-col-reverse justify-between gap-3 sm:flex-row">
         <a href="{{ url_for('admin_dashboard') }}" class="btn-nav rounded-full px-5 py-3 text-center text-sm font-extrabold">{{ _("Cancel") }}</a>
-        <button type="submit" class="btn-solid rounded-full px-6 py-3 text-sm font-extrabold">{{ _("Save changes") }}</button>
+        <button type="submit" class="btn-solid rounded-full px-6 py-3 text-sm font-extrabold">{{ _("Add question") if question.is_new else _("Save changes") }}</button>
       </div>
     </form>
   </section>
