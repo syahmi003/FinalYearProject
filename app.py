@@ -17,12 +17,14 @@ import secrets
 import smtplib
 import ssl
 import sqlite3
+import sys
 import urllib.error
 import urllib.request
 from contextlib import contextmanager
 from datetime import datetime
 from email.message import EmailMessage
 from functools import wraps
+from getpass import getpass
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -80,12 +82,13 @@ TOPIC_LEARNING_VIDEOS = {
     2: "https://www.youtube.com/embed/Xv8-8S3sG0U?si=XyXb_TIdVgYaAMfr",
     3: "https://www.youtube.com/embed/uv76P-QiHZ0?si=jB8MPwVh76wq-_ZP",
     4: "https://www.youtube.com/embed/FQGA1wq-UqY?si=QAUV0kzYsis5obIS",
-    5: "https://www.youtube.com/embed/x-59fJ6dl48?si=iN3Q-N6vXO-fcqeI",
+    5: "https://www.youtube.com/embed/x-59fJ6dI48?si=ZAOckruH0rfFrSRr",
 }
 PASSING_SCORE = 20
 ADAPTIVE_QUESTION_COUNT = 5
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 PROJECT_CONTACT = "cyberawarefyp@gmail.com"
+ADMIN_EMAIL = "cyberawarefyp@gmail.com"
 SCHEMA = """
 PRAGMA foreign_keys = ON;
 
@@ -97,8 +100,19 @@ CREATE TABLE IF NOT EXISTS users (
     full_name TEXT NOT NULL DEFAULT '',
     policy_accepted_at TEXT,
     auth_version INTEGER NOT NULL DEFAULT 0,
+    is_admin INTEGER NOT NULL DEFAULT 0 CHECK (is_admin IN (0, 1)),
     language TEXT NOT NULL DEFAULT 'en' CHECK (language IN ('en', 'ms')),
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS admin_audit_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    admin_user_id INTEGER NOT NULL,
+    action TEXT NOT NULL,
+    target_type TEXT NOT NULL,
+    target_id TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (admin_user_id) REFERENCES users (id)
 );
 
 CREATE TABLE IF NOT EXISTS password_reset_tokens (
@@ -140,7 +154,8 @@ CREATE INDEX IF NOT EXISTS idx_quiz_attempts_user_id
 
 CREATE TABLE IF NOT EXISTS topics (
     id INTEGER PRIMARY KEY,
-    name TEXT NOT NULL
+    name TEXT NOT NULL,
+    video_url TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS questions (
@@ -289,9 +304,23 @@ def init_db():
             connection.execute(
                 "ALTER TABLE users ADD COLUMN auth_version INTEGER NOT NULL DEFAULT 0"
             )
+        if "is_admin" not in user_columns:
+            connection.execute(
+                "ALTER TABLE users "
+                "ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0 "
+                "CHECK (is_admin IN (0, 1))"
+            )
         if "language" not in user_columns:
             connection.execute(
                 "ALTER TABLE users ADD COLUMN language TEXT NOT NULL DEFAULT 'en'"
+            )
+        topic_columns = {
+            row["name"] for row in connection.execute("PRAGMA table_info(topics)")
+        }
+        if "video_url" not in topic_columns:
+            connection.execute(
+                "ALTER TABLE topics "
+                "ADD COLUMN video_url TEXT NOT NULL DEFAULT ''"
             )
         question_columns = {
             row["name"]
@@ -395,10 +424,15 @@ def seed_questions():
                 translations_json = json.dumps(translations, ensure_ascii=False)
                 question_id = f"{topic['topic_id']}-{question_number}"
                 if existing:
-                    connection.execute(
-                        "UPDATE questions SET translations_json = ? WHERE id = ?",
-                        (translations_json, question_id),
-                    )
+                    row = connection.execute(
+                        "SELECT translations_json FROM questions WHERE id = ?",
+                        (question_id,),
+                    ).fetchone()
+                    if row is not None and row["translations_json"] in {"", "{}"}:
+                        connection.execute(
+                            "UPDATE questions SET translations_json = ? WHERE id = ?",
+                            (translations_json, question_id),
+                        )
                     continue
                 options = ordered_options(item["options"])
                 if item["answer"] not in options:
@@ -429,6 +463,18 @@ def seed_questions():
 
         if not existing and inserted == 0:
             raise RuntimeError("questions.json does not contain any questions.")
+
+
+def seed_topic_videos():
+    with get_db() as connection:
+        for topic_id, video_url in TOPIC_LEARNING_VIDEOS.items():
+            connection.execute(
+                """
+                UPDATE topics SET video_url = ?
+                WHERE id = ? AND TRIM(video_url) = ''
+                """,
+                (video_url, topic_id),
+            )
 
 
 def load_questions():
@@ -499,6 +545,103 @@ def create_user(username, email, password, full_name):
             (username, email.lower(), password_hash, full_name),
         )
         return cursor.lastrowid
+
+
+def create_initial_admin(
+    username=None, full_name=None, password=None, existing_password=None
+):
+    with get_db() as connection:
+        connection.execute("BEGIN IMMEDIATE")
+        existing_admin = connection.execute(
+            "SELECT id FROM users WHERE is_admin = 1"
+        ).fetchone()
+        if existing_admin is not None:
+            raise ValueError("An admin account already exists.")
+
+        existing_user = connection.execute(
+            "SELECT id, password_hash FROM users WHERE email = ? COLLATE NOCASE",
+            (ADMIN_EMAIL,),
+        ).fetchone()
+        if existing_user is not None:
+            if (
+                not existing_password
+                or len(existing_password) > 200
+                or not check_password_hash(
+                    existing_user["password_hash"], existing_password
+                )
+            ):
+                raise ValueError(
+                    "An account already uses the admin email. "
+                    "Enter that account's current password to promote it."
+                )
+            connection.execute(
+                """
+                UPDATE users
+                SET is_admin = 1, auth_version = auth_version + 1
+                WHERE id = ?
+                """,
+                (existing_user["id"],),
+            )
+            return existing_user["id"]
+
+        username = (username or "").strip()
+        full_name = " ".join((full_name or "").split())
+        if not username or len(username) > 80:
+            raise ValueError("Enter a username of 1 to 80 characters.")
+        if len(full_name) < 3 or len(full_name.split()) < 2 or len(full_name) > 80:
+            raise ValueError("Enter a full name with at least two words.")
+        if not password or len(password) < 8 or len(password) > 200:
+            raise ValueError("The password must be between 8 and 200 characters.")
+        connection.execute(
+            """
+            INSERT INTO users
+                (username, email, password_hash, full_name, policy_accepted_at, is_admin)
+            VALUES (?, ?, ?, ?, datetime('now'), 1)
+            """,
+            (
+                username,
+                ADMIN_EMAIL,
+                generate_password_hash(password),
+                full_name,
+            ),
+        )
+        return connection.execute(
+            "SELECT id FROM users WHERE email = ? COLLATE NOCASE",
+            (ADMIN_EMAIL,),
+        ).fetchone()["id"]
+
+
+def run_admin_setup():
+    with get_db() as connection:
+        existing_admin = connection.execute(
+            "SELECT id FROM users WHERE is_admin = 1"
+        ).fetchone()
+        existing_user = connection.execute(
+            "SELECT id FROM users WHERE email = ? COLLATE NOCASE",
+            (ADMIN_EMAIL,),
+        ).fetchone()
+    if existing_admin is not None:
+        raise ValueError("An admin account already exists.")
+
+    if existing_user is not None:
+        existing_password = getpass(
+            f"An account already exists for {ADMIN_EMAIL}. "
+            "Enter its current password to promote it: "
+        )
+        create_initial_admin(existing_password=existing_password)
+    else:
+        username = input("Admin username: ").strip()
+        full_name = input("Admin full name: ").strip()
+        password = getpass("Admin password (at least 8 characters): ")
+        password_confirmation = getpass("Confirm admin password: ")
+        if password != password_confirmation:
+            raise ValueError("The passwords do not match.")
+        create_initial_admin(
+            username=username,
+            full_name=full_name,
+            password=password,
+        )
+    print(f"Admin account ready for {ADMIN_EMAIL}.")
 
 
 def csrf_token():
@@ -1440,41 +1583,8 @@ def latest_topic_result(user_id, topic_id):
     localized_attempt = dict(attempt)
     localized_attempt["topic_name"] = localized_text(localized_attempt["topic_name"])
     review = [json.loads(row["review_json"]) for row in rows]
-    question_bank = {question["id"]: question for question in load_questions()}
     for item in review:
         item["topic_name"] = localized_text(item["topic_name"])
-        question = question_bank.get(item.get("question_id"))
-        if question is None and current_language() == "ms":
-            question = next(
-                (
-                    source
-                    for source in question_bank.values()
-                    if source["prompt_en"] == item.get("prompt")
-                ),
-                None,
-            )
-        if question is None:
-            continue
-        original_letters = {
-            choice["letter"]: choice.get(
-                "original_letter",
-                next(
-                    (
-                        letter
-                        for letter, text in question["options_en"].items()
-                        if text == choice.get("text")
-                    ),
-                    choice["letter"],
-                ),
-            )
-            for choice in item["choices"]
-        }
-        item["topic_name"] = question["topic_name"]
-        item["prompt"] = question["prompt"]
-        for choice in item["choices"]:
-            original_letter = original_letters[choice["letter"]]
-            choice["text"] = question["options"][original_letter]
-            choice["explanation"] = question["explanations"].get(original_letter, "")
     return localized_attempt, review
 
 
@@ -1568,6 +1678,7 @@ def build_adaptive_review(questions):
 
 init_db()
 seed_questions()
+seed_topic_videos()
 
 
 @app.context_processor
@@ -1598,14 +1709,21 @@ def get_authenticated_user():
 
     with get_db() as connection:
         row = connection.execute(
-            "SELECT auth_version, language FROM users WHERE id = ?",
+            """
+            SELECT auth_version, language, is_admin, email
+            FROM users WHERE id = ?
+            """,
             (user["id"],),
         ).fetchone()
     if row is None or row["auth_version"] != session_auth_version:
         session.clear()
         return None
     session["language"] = row["language"] if row["language"] in {"en", "ms"} else "en"
-    return user
+    authenticated_user = dict(user)
+    authenticated_user["is_admin"] = bool(
+        row["is_admin"] and row["email"].lower() == ADMIN_EMAIL
+    )
+    return authenticated_user
 
 
 def login_required(view):
@@ -1617,6 +1735,155 @@ def login_required(view):
         return view(*args, **kwargs)
 
     return wrapped
+
+
+def admin_required(view):
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        user = get_authenticated_user()
+        if user is None:
+            session.clear()
+            return redirect(url_for("login"))
+        if not user.get("is_admin"):
+            abort(403)
+        return view(*args, **kwargs)
+
+    return wrapped
+
+
+def valid_learning_video_url(video_url):
+    try:
+        parsed = urlsplit(video_url)
+    except ValueError:
+        return False
+    if (
+        parsed.scheme != "https"
+        or parsed.hostname != "www.youtube.com"
+        or not parsed.path.startswith("/embed/")
+    ):
+        return False
+    video_id = parsed.path[len("/embed/"):]
+    return bool(video_id) and all(
+        character.isascii() and (character.isalnum() or character in "_-")
+        for character in video_id
+    )
+
+
+def get_admin_question(topic_id, question_number):
+    with get_db() as connection:
+        row = connection.execute(
+            """
+            SELECT questions.id, questions.topic_id, questions.question_number,
+                   questions.prompt, questions.options_json, questions.answer,
+                   questions.explanations_json, questions.translations_json,
+                   topics.name AS topic_name
+            FROM questions
+            JOIN topics ON topics.id = questions.topic_id
+            WHERE questions.topic_id = ? AND questions.question_number = ?
+            """,
+            (topic_id, question_number),
+        ).fetchone()
+    return None if row is None else dict(row)
+
+
+def admin_question_form_data(question, form=None):
+    if form is not None:
+        return {
+            "prompt_en": form.get("prompt_en", ""),
+            "prompt_ms": form.get("prompt_ms", ""),
+            "options_en": {
+                letter: form.get(f"option_en_{letter}", "") for letter in "ABCD"
+            },
+            "options_ms": {
+                letter: form.get(f"option_ms_{letter}", "") for letter in "ABCD"
+            },
+            "explanations_en": {
+                letter: form.get(f"explanation_en_{letter}", "")
+                for letter in "ABCD"
+            },
+            "explanations_ms": {
+                letter: form.get(f"explanation_ms_{letter}", "")
+                for letter in "ABCD"
+            },
+            "answer": form.get("answer", ""),
+        }
+    translations = json.loads(question["translations_json"] or "{}")
+    malay = translations.get("ms") or {}
+    options_en = json.loads(question["options_json"])
+    explanations_en = json.loads(question["explanations_json"] or "{}")
+    options_ms = malay.get("options") or {}
+    explanations_ms = malay.get("explanations") or {}
+    return {
+        "prompt_en": question["prompt"],
+        "prompt_ms": malay.get("question", ""),
+        "options_en": {letter: options_en.get(letter, "") for letter in "ABCD"},
+        "options_ms": {letter: options_ms.get(letter, "") for letter in "ABCD"},
+        "explanations_en": {
+            letter: explanations_en.get(letter, "") for letter in "ABCD"
+        },
+        "explanations_ms": {
+            letter: explanations_ms.get(letter, "") for letter in "ABCD"
+        },
+        "answer": question["answer"],
+    }
+
+
+def validated_admin_question(question, form):
+    def required_text(name, maximum_length):
+        value = form.get(name, "").strip()
+        if not value or len(value) > maximum_length:
+            raise ValueError(
+                "Complete every English and Bahasa Melayu field. "
+                "Some text is empty or too long."
+            )
+        return value
+
+    answer = form.get("answer", "").strip().upper()
+    if answer not in {"A", "B", "C", "D"}:
+        raise ValueError("Select one correct answer from A to D.")
+
+    prompt_en = required_text("prompt_en", 2000)
+    prompt_ms = required_text("prompt_ms", 2000)
+    options_en = {
+        letter: required_text(f"option_en_{letter}", 1000) for letter in "ABCD"
+    }
+    options_ms = {
+        letter: required_text(f"option_ms_{letter}", 1000) for letter in "ABCD"
+    }
+    explanations_en = {
+        letter: required_text(f"explanation_en_{letter}", 2000)
+        for letter in "ABCD"
+    }
+    explanations_ms = {
+        letter: required_text(f"explanation_ms_{letter}", 2000)
+        for letter in "ABCD"
+    }
+    translations = json.loads(question["translations_json"] or "{}")
+    malay = translations.get("ms") or {}
+    translations["ms"] = {
+        "topic_name": malay.get("topic_name", question["topic_name"]),
+        "question": prompt_ms,
+        "options": options_ms,
+        "explanations": explanations_ms,
+    }
+    return {
+        "prompt": prompt_en,
+        "options_json": json.dumps(options_en, ensure_ascii=False),
+        "answer": answer,
+        "explanations_json": json.dumps(explanations_en, ensure_ascii=False),
+        "translations_json": json.dumps(translations, ensure_ascii=False),
+    }
+
+
+def log_admin_change(connection, admin_user_id, action, target_type, target_id):
+    connection.execute(
+        """
+        INSERT INTO admin_audit_log
+            (admin_user_id, action, target_type, target_id)
+        VALUES (?, ?, ?, ?)
+        """,
+        (admin_user_id, action, target_type, str(target_id)),
+    )
 
 
 def start_topic_attempt(topic_id):
@@ -1791,6 +2058,138 @@ def privacy():
 @app.route("/terms")
 def terms():
     return render_template("terms.html")
+
+
+@app.route("/admin")
+@admin_required
+def admin_dashboard():
+    with get_db() as connection:
+        topics = [
+            dict(row)
+            for row in connection.execute(
+                "SELECT id, name, video_url FROM topics ORDER BY id"
+            ).fetchall()
+        ]
+        for topic in topics:
+            topic["questions"] = [
+                dict(row)
+                for row in connection.execute(
+                    """
+                    SELECT question_number, prompt
+                    FROM questions
+                    WHERE topic_id = ?
+                    ORDER BY question_number
+                    """,
+                    (topic["id"],),
+                ).fetchall()
+            ]
+        changes = connection.execute(
+            """
+            SELECT admin_audit_log.action, admin_audit_log.target_type,
+                   admin_audit_log.target_id, admin_audit_log.created_at,
+                   users.username
+            FROM admin_audit_log
+            JOIN users ON users.id = admin_audit_log.admin_user_id
+            ORDER BY admin_audit_log.id DESC
+            LIMIT 20
+            """
+        ).fetchall()
+    return render_template(
+        "admin.html",
+        topics=topics,
+        changes=[dict(change) for change in changes],
+    )
+
+
+@app.route("/admin/topics/<int:topic_id>/video", methods=["POST"])
+@admin_required
+def admin_update_video(topic_id):
+    video_url = request.form.get("video_url", "").strip()
+    if len(video_url) > 500 or not valid_learning_video_url(video_url):
+        flash("Enter a valid YouTube embed URL.")
+        return redirect(url_for("admin_dashboard"))
+
+    with get_db() as connection:
+        topic = connection.execute(
+            "SELECT id FROM topics WHERE id = ?", (topic_id,)
+        ).fetchone()
+        if topic is None:
+            abort(404)
+        connection.execute(
+            "UPDATE topics SET video_url = ? WHERE id = ?",
+            (video_url, topic_id),
+        )
+        log_admin_change(
+            connection,
+            session["user"]["id"],
+            "video_updated",
+            "topic",
+            topic_id,
+        )
+    flash("The lesson video has been updated.")
+    return redirect(url_for("admin_dashboard"))
+
+
+@app.route(
+    "/admin/questions/<int:topic_id>/<int:question_number>",
+    methods=["GET", "POST"],
+)
+@admin_required
+def admin_edit_question(topic_id, question_number):
+    question = get_admin_question(topic_id, question_number)
+    if question is None:
+        abort(404)
+    form_data = admin_question_form_data(question)
+    if request.method == "POST":
+        form_data = admin_question_form_data(question, request.form)
+        try:
+            updated_question = validated_admin_question(question, request.form)
+        except ValueError as error:
+            flash(str(error))
+            return render_template(
+                "admin_question.html",
+                question=question,
+                form_data=form_data,
+                letters="ABCD",
+            ), 400
+        with get_db() as connection:
+            connection.execute(
+                """
+                UPDATE questions
+                SET prompt = ?, options_json = ?, answer = ?,
+                    explanations_json = ?, translations_json = ?
+                WHERE id = ?
+                """,
+                (
+                    updated_question["prompt"],
+                    updated_question["options_json"],
+                    updated_question["answer"],
+                    updated_question["explanations_json"],
+                    updated_question["translations_json"],
+                    question["id"],
+                ),
+            )
+            log_admin_change(
+                connection,
+                session["user"]["id"],
+                "question_updated",
+                "question",
+                question["id"],
+            )
+        flash("The question has been updated.")
+        return redirect(
+            url_for(
+                "admin_edit_question",
+                topic_id=topic_id,
+                question_number=question_number,
+            )
+        )
+    return render_template(
+        "admin_question.html",
+        question=question,
+        form_data=form_data,
+        letters="ABCD",
+    )
 
 
 def render_quiz_board():
@@ -2022,6 +2421,9 @@ def register():
         if "@" not in email or "." not in email.split("@")[-1]:
             flash("Enter a valid email address.")
             return render_template("register.html"), 400
+        if email.lower() == ADMIN_EMAIL:
+            flash("That email address is reserved for the administrator.")
+            return render_template("register.html"), 400
         if len(username) > 80 or len(email) > 120 or len(password) > 200 or len(full_name) > 80:
             flash("That entry is too long.")
             return render_template("register.html"), 400
@@ -2097,12 +2499,22 @@ def profile():
             try:
                 with get_db() as connection:
                     row = connection.execute(
-                        "SELECT email, password_hash FROM users WHERE id = ?",
+                        """
+                        SELECT email, password_hash, is_admin
+                        FROM users WHERE id = ?
+                        """,
                         (user_id,),
                     ).fetchone()
                     if row is None:
                         session.clear()
                         return redirect(url_for("login"))
+                    is_admin = bool(row["is_admin"])
+                    if (
+                        (is_admin and email != ADMIN_EMAIL)
+                        or (not is_admin and email == ADMIN_EMAIL)
+                    ):
+                        flash("That email address is reserved for the administrator.")
+                        return redirect(url_for("profile"))
                     if email != row["email"].lower() and (
                         len(current_password) > 200
                         or not check_password_hash(
@@ -2207,9 +2619,15 @@ def profile():
             with get_db() as connection:
                 connection.execute("BEGIN IMMEDIATE")
                 row = connection.execute(
-                    "SELECT email, password_hash FROM users WHERE id = ?",
+                    """
+                    SELECT email, password_hash, is_admin
+                    FROM users WHERE id = ?
+                    """,
                     (user_id,),
                 ).fetchone()
+                if row is not None and row["is_admin"]:
+                    flash("The administrator account cannot be deleted here.")
+                    return redirect(url_for("profile"))
                 if row is None or not check_password_hash(
                     row["password_hash"], current_password
                 ):
@@ -2336,11 +2754,16 @@ def quiz_lesson(topic_id):
         flash("Pass the previous topic with at least 4 out of 5 to unlock this one.")
         return redirect(url_for("quiz_board"))
 
-    topic = next((item for item in list_topics() if item["id"] == topic_id), None)
-    video_url = TOPIC_LEARNING_VIDEOS.get(topic_id)
+    with get_db() as connection:
+        row = connection.execute(
+            "SELECT id, name, video_url FROM topics WHERE id = ?",
+            (topic_id,),
+        ).fetchone()
+    topic = None if row is None else dict(row)
+    video_url = None if topic is None else topic["video_url"]
     if (
         topic is None
-        or video_url is None
+        or not video_url
         or not any(question["topic_id"] == topic_id for question in load_questions())
     ):
         flash("That topic is not available.")
@@ -2696,4 +3119,14 @@ def certificate():
 
 
 if __name__ == "__main__":
-    app.run(debug=False, host="127.0.0.1", port=5000)
+    if sys.argv[1:] == ["create-admin"]:
+        try:
+            run_admin_setup()
+        except (ValueError, sqlite3.IntegrityError) as error:
+            print(str(error), file=sys.stderr)
+            raise SystemExit(1) from error
+    elif sys.argv[1:]:
+        print("Usage: python app.py [create-admin]", file=sys.stderr)
+        raise SystemExit(2)
+    else:
+        app.run(debug=False, host="127.0.0.1", port=5000)

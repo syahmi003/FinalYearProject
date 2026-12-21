@@ -30,6 +30,9 @@
       <a href="{{ url_for('landing') }}" class="block rounded-xl px-4 py-2.5 text-sm font-bold transition hover:bg-violet-50 {{ 'bg-violet-100 text-violet-800' if request.endpoint == 'landing' else 'text-neutral-800' }}">{{ _("Home") }}</a>
       <a href="{{ url_for('quiz_board') }}" class="block rounded-xl px-4 py-2.5 text-sm font-bold transition hover:bg-violet-50 {{ 'bg-violet-100 text-violet-800' if request.endpoint and request.endpoint.startswith('quiz') else 'text-neutral-800' }}">{{ _("Quiz") }}</a>
       {% if current_user %}
+        {% if current_user.is_admin %}
+          <a href="{{ url_for('admin_dashboard') }}" class="block rounded-xl px-4 py-2.5 text-sm font-bold transition hover:bg-violet-50 {{ 'bg-violet-100 text-violet-800' if request.endpoint and request.endpoint.startswith('admin') else 'text-neutral-800' }}">{{ _("Admin") }}</a>
+        {% endif %}
         <a href="{{ url_for('adaptive') }}" class="block rounded-xl px-4 py-2.5 text-sm font-bold transition hover:bg-violet-50 {{ 'bg-violet-100 text-violet-800' if request.endpoint and request.endpoint.startswith('adaptive') else 'text-neutral-800' }}">{{ _("Improve My Skill") }}</a>
         {% if certificate_ready %}
           <a href="{{ url_for('certificate') }}" class="block rounded-xl px-4 py-2.5 text-sm font-bold transition hover:bg-violet-50 {{ 'bg-violet-100 text-violet-800' if request.endpoint == 'certificate' else 'text-neutral-800' }}">{{ _("Certificate") }}</a>
