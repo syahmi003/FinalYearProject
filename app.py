@@ -76,7 +76,7 @@ if not os.environ.get("SECRET_KEY"):
 
 DATA_PATH = Path(__file__).resolve().parent / "questions.json"
 MALAY_DATA_PATH = Path(__file__).resolve().parent / "questions_ms.json"
-DB_PATH = Path(__file__).resolve().parent / "cyberaware.db"
+DB_PATH = Path(os.getenv("DB_PATH") or (Path(__file__).resolve().parent / "cyberaware.db"))
 TOPIC_SIZE = 5
 TOPIC_PASSING_SCORE = 4
 TOPIC_LEARNING_VIDEOS = {
