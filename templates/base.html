@@ -40,7 +40,7 @@
         letter-spacing: 0.01em;
         /*clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%);*/
         border-radius: 9999px;
-        transition: background-color 0.3s ease, color 0.3s ease;
+        transition: background-color 0.3s ease, color 0.3s ease, transform 0.18s ease;
       }
 
       .btn-start:hover,
@@ -53,7 +53,7 @@
         background: #fff;
         color: #0a0a0a;
         box-shadow: 0 10px 24px rgba(36, 8, 84, 0.12);
-        transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.18s ease;
       }
 
       .option-btn:hover,
@@ -79,7 +79,7 @@
       .btn-solid {
         background: #000;
         color: #fff;
-        transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.18s ease;
       }
 
       .btn-solid:hover,
@@ -92,7 +92,7 @@
       .btn-nav {
         background: #fff;
         color: #000;
-        transition: background-color 0.3s ease, color 0.3s ease;
+        transition: background-color 0.3s ease, color 0.3s ease, transform 0.18s ease;
       }
 
       .btn-nav:hover,
@@ -100,13 +100,116 @@
         background: #000;
         color: #fff;
       }
+
+      @keyframes page-content-enter {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .page-transition-content {
+        animation: page-content-enter 250ms ease-out both;
+      }
+
+      .page-transition-content.is-leaving {
+        animation: none;
+        opacity: 0;
+        transform: translateY(0);
+        transition: opacity 150ms ease-in;
+      }
+
+      button,
+      button[class],
+      input[type="button"],
+      input[type="submit"],
+      a.btn-start,
+      a.btn-solid,
+      a.btn-nav,
+      summary.btn-start,
+      a[href][class*="rounded-full"],
+      a[href][class*="shadow-"] {
+        transition-property: background-color, border-color, box-shadow, color, opacity, transform;
+        transition-duration: 180ms;
+        transition-timing-function: ease-out;
+      }
+
+      button:hover:not(:disabled),
+      input[type="button"]:hover:not(:disabled),
+      input[type="submit"]:hover:not(:disabled),
+      a.btn-start:hover,
+      a.btn-solid:hover,
+      a.btn-nav:hover,
+      summary.btn-start:hover,
+      a[href][class*="rounded-full"]:hover,
+      a[href][class*="shadow-"]:hover {
+        transform: translateY(-1px);
+      }
+
+      button:active:not(:disabled),
+      input[type="button"]:active:not(:disabled),
+      input[type="submit"]:active:not(:disabled),
+      a.btn-start:active,
+      a.btn-solid:active,
+      a.btn-nav:active,
+      summary.btn-start:active,
+      a[href][class*="rounded-full"]:active,
+      a[href][class*="shadow-"]:active {
+        transform: scale(0.98);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .page-transition-content {
+          animation: none;
+        }
+
+        button:hover:not(:disabled),
+        input[type="button"]:hover:not(:disabled),
+        input[type="submit"]:hover:not(:disabled),
+        a.btn-start:hover,
+        a.btn-solid:hover,
+        a.btn-nav:hover,
+        summary.btn-start:hover,
+        a[href][class*="rounded-full"]:hover,
+        a[href][class*="shadow-"]:hover,
+        button:active:not(:disabled),
+        input[type="button"]:active:not(:disabled),
+        input[type="submit"]:active:not(:disabled),
+        a.btn-start:active,
+        a.btn-solid:active,
+        a.btn-nav:active,
+        summary.btn-start:active,
+        a[href][class*="rounded-full"]:active,
+        a[href][class*="shadow-"]:active {
+          transform: none;
+        }
+
+        button,
+        button[class],
+        input[type="button"],
+        input[type="submit"],
+        a.btn-start,
+        a.btn-solid,
+        a.btn-nav,
+        summary.btn-start,
+        a[href][class*="rounded-full"],
+        a[href][class*="shadow-"] {
+          transition-duration: 0.01ms;
+        }
+      }
     </style>
   </head>
   <body class="grid-bg relative min-h-screen text-neutral-950 antialiased">
     {% block decorations %}{% endblock %}
     <div class="relative z-10 flex min-h-screen flex-col">
       {% include "_header.html" %}
-      {% block content %}{% endblock %}
+      <div id="page-transition-content" class="page-transition-content flex flex-1 flex-col">
+        {% block content %}{% endblock %}
+      </div>
       <footer class="cert-hide-print px-5 pb-6 text-center text-sm font-semibold text-white">
         <a href="{{ url_for('privacy') }}" class="underline decoration-white/40 underline-offset-4 hover:decoration-white">{{ _("Privacy Policy") }}</a>
         <span class="px-2" aria-hidden="true">·</span>
@@ -142,6 +245,57 @@
 
         document.addEventListener("keydown", (event) => {
           if (event.key === "Escape") setMenu(false);
+        });
+      }
+
+      const pageTransitionContent = document.getElementById("page-transition-content");
+      const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let navigationPending = false;
+
+      if (pageTransitionContent) {
+        document.addEventListener("click", (event) => {
+          if (
+            navigationPending ||
+            reducedMotionPreference.matches ||
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey
+          ) return;
+
+          const clickedElement = event.target instanceof Element ? event.target : null;
+          const link = clickedElement?.closest("a[href]");
+          if (
+            !link ||
+            link.hasAttribute("download") ||
+            link.relList.contains("external") ||
+            (link.target && link.target.toLowerCase() !== "_self")
+          ) return;
+
+          const href = link.getAttribute("href").trim();
+          if (!href || href.startsWith("#")) return;
+
+          const destination = new URL(link.href, window.location.href);
+          const currentPage = new URL(window.location.href);
+          if (
+            (destination.protocol !== "http:" && destination.protocol !== "https:") ||
+            destination.origin !== currentPage.origin ||
+            (destination.pathname === currentPage.pathname &&
+              destination.search === currentPage.search &&
+              destination.hash)
+          ) return;
+
+          event.preventDefault();
+          navigationPending = true;
+          pageTransitionContent.classList.add("is-leaving");
+          window.setTimeout(() => window.location.assign(destination.href), 150);
+        });
+
+        window.addEventListener("pageshow", () => {
+          pageTransitionContent.classList.remove("is-leaving");
+          navigationPending = false;
         });
       }
     </script>
