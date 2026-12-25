@@ -947,18 +947,10 @@ def _create_password_reset_token(user_id):
 
 
 def _send_password_reset_email(email, token):
-    mail_server = os.environ.get("MAIL_SERVER")
-    mail_username = os.environ.get("MAIL_USERNAME")
-    mail_password = os.environ.get("MAIL_PASSWORD")
-    mail_sender = os.environ.get("MAIL_DEFAULT_SENDER")
-    mail_port = os.environ.get("MAIL_PORT")
-    if not all((mail_server, mail_username, mail_password, mail_sender, mail_port)):
-        raise RuntimeError("Password reset email settings are incomplete.")
-
-    try:
-        port = int(mail_port)
-    except ValueError as error:
-        raise RuntimeError("MAIL_PORT must be a valid port number.") from error
+    mail_sender = (os.environ.get("MAIL_DEFAULT_SENDER") or "").strip()
+    brevo_api_key = os.environ.get("BREVO_API_KEY", "").strip()
+    if not mail_sender:
+        raise RuntimeError("MAIL_DEFAULT_SENDER is not configured.")
 
     base_url = app.config["PUBLIC_BASE_URL"]
     parsed_base_url = urlsplit(base_url)
@@ -980,15 +972,73 @@ def _send_password_reset_email(email, token):
 
     reset_path = url_for("reset_password", token=token)
     reset_url = f"{base_url}{reset_path}"
-    message = EmailMessage()
-    message["Subject"] = "Reset your CyberAware password"
-    message["From"] = mail_sender
-    message["To"] = email
-    message.set_content(
+    subject = "Reset your CyberAware password"
+    body = (
         "Someone requested a password reset for your CyberAware account.\n\n"
         f"Use this link within 30 minutes to choose a new password:\n{reset_url}\n\n"
         "If you did not request this, you can ignore this email."
     )
+
+    if brevo_api_key:
+        from email.utils import parseaddr
+
+        sender_name, sender_email = parseaddr(mail_sender)
+        sender_email = sender_email.strip()
+        if not sender_email or "@" not in sender_email:
+            raise RuntimeError(
+                "MAIL_DEFAULT_SENDER must contain a valid email address."
+            )
+
+        payload = {
+            "sender": {
+                "name": sender_name.strip() or "CyberAware",
+                "email": sender_email,
+            },
+            "to": [{"email": email}],
+            "subject": subject,
+            "textContent": body,
+        }
+        api_request = urllib.request.Request(
+            "https://api.brevo.com/v3/smtp/email",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "api-key": brevo_api_key,
+                "content-type": "application/json",
+                "accept": "application/json",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(api_request, timeout=10) as response:
+                if not (200 <= response.status < 300):
+                    raise RuntimeError(
+                        f"Brevo API returned unexpected status {response.status}."
+                    )
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode("utf-8", errors="replace")
+            detail = " ".join(detail.replace(brevo_api_key, "[key]").split())[:300]
+            raise RuntimeError(
+                f"Brevo API error {error.code}: {detail}"
+            ) from error
+        return
+
+    mail_server = os.environ.get("MAIL_SERVER")
+    mail_username = os.environ.get("MAIL_USERNAME")
+    mail_password = os.environ.get("MAIL_PASSWORD")
+    mail_port = os.environ.get("MAIL_PORT")
+    if not all((mail_server, mail_username, mail_password, mail_port)):
+        raise RuntimeError("Password reset email settings are incomplete.")
+
+    try:
+        port = int(mail_port)
+    except ValueError as error:
+        raise RuntimeError("MAIL_PORT must be a valid port number.") from error
+
+    message = EmailMessage()
+    message["Subject"] = subject
+    message["From"] = mail_sender
+    message["To"] = email
+    message.set_content(body)
 
     with smtplib.SMTP(mail_server, port, timeout=10) as smtp:
         smtp.ehlo()
