@@ -181,10 +181,10 @@
                       {{ _("Topics passed") }}: {{ user.topics_passed }}/5 ·
                       {{ _("Certificate") }}: {{ _("Issued") if user.has_certificate else _("Not issued") }}
                     </p>
-                    <p class="text-xs text-neutral-500">
-                      {{ _("Registered") }}: {{ user.created_at }} ·
-                      {{ _("Last active") }}: {{ user.last_active_at or _("Unknown") }} ·
-                      {{ _("Policy accepted") }}: {{ user.policy_accepted_at or _("Not recorded") }}
+                   <p class="text-xs text-neutral-500">
+                      {{ _("Registered") }}: {{ user.created_at|myt }} ·
+                      {{ _("Last active") }}: {{ user.last_active_at|myt or _("Unknown") }} ·
+                      {{ _("Policy accepted") }}: {{ user.policy_accepted_at|myt or _("Not recorded") }}
                     </p>
                   </div>
                   {% if user.id != current_user.id %}
@@ -248,7 +248,7 @@
                 <div>
                   <h3 class="font-extrabold">{{ certificate.full_name }}</h3>
                   <p class="text-sm text-neutral-600">{{ _("Initial Quiz") }}: {{ certificate.quiz_score }}/{{ certificate.quiz_total }} · {{ _("Improve My Skill") }}: {{ certificate.adaptive_score }}/{{ certificate.adaptive_total }}</p>
-                  <p class="text-xs text-neutral-500">{{ _("Issued") }}: {{ certificate.issued_at }}</p>
+                 <p class="text-xs text-neutral-500">{{ _("Issued") }}: {{ certificate.issued_at|myt }}</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
                   <a href="{{ url_for('admin_certificate_preview', user_id=certificate.user_id) }}" class="rounded-full bg-violet-100 px-4 py-2 text-xs font-extrabold text-violet-800">{{ _("Preview / Download PDF") }}</a>
@@ -278,7 +278,7 @@
           <li class="rounded-xl bg-violet-50 px-4 py-3">
             <span class="font-extrabold">{{ user.full_name }}</span>
             <span class="break-all"> · {{ user.email }} · #{{ user.id }}</span>
-            <span class="block text-xs text-neutral-500">{{ _("Last active") }}: {{ user.last_active_at or _("Unknown") }}</span>
+            <span class="block text-xs text-neutral-500">{{ _("Last active") }}: {{ user.last_active_at|myt or _("Unknown") }}</span>
           </li>
         {% else %}
           <li>{{ _("No eligible inactive accounts.") }}</li>
@@ -302,7 +302,7 @@
             <span class="font-extrabold">{{ change.username }}</span>
             {{ change.action.replace("_", " ") }} · {{ change.target_type }} #{{ change.target_id }}
             {% if change.details %}<span class="ml-1">{{ change.details }}</span>{% endif %}
-            <span class="ml-1 text-xs text-neutral-500">{{ change.created_at }}</span>
+            <span class="ml-1 text-xs text-neutral-500">{{ change.created_at|myt }}</span>
           </li>
         {% else %}
           <li>{{ _("No admin changes yet.") }}</li>
