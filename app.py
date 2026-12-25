@@ -1810,6 +1810,18 @@ init_db()
 seed_questions()
 seed_topic_videos()
 
+@app.template_filter("myt")
+def format_malaysia_time(value):
+    if not value:
+        return ""
+    from datetime import timedelta
+
+    try:
+        parsed = datetime.strptime(value, "%Y-%m-%d %H:%M:%S")
+    except (TypeError, ValueError):
+        return value
+    return f"{(parsed + timedelta(hours=8)).strftime('%Y-%m-%d %H:%M:%S')} MYT"
+
 
 @app.context_processor
 def inject_current_user():
