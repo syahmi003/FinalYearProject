@@ -293,11 +293,32 @@
           window.setTimeout(() => window.location.assign(destination.href), 150);
         });
 
-        window.addEventListener("pageshow", () => {
+       window.addEventListener("pageshow", () => {
           pageTransitionContent.classList.remove("is-leaving");
           navigationPending = false;
         });
       }
+    </script>
+    <script nonce="{{ csp_nonce }}">
+      document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+        const wrapper = button.closest("[data-password-field]");
+        const input = wrapper ? wrapper.querySelector("input") : null;
+        if (!input) return;
+
+        const eyeOpen = button.querySelector("[data-eye-open]");
+        const eyeClosed = button.querySelector("[data-eye-closed]");
+        const showLabel = button.dataset.showLabel || "Show password";
+        const hideLabel = button.dataset.hideLabel || "Hide password";
+
+        button.addEventListener("click", () => {
+          const reveal = input.type === "password";
+          input.type = reveal ? "text" : "password";
+          button.setAttribute("aria-pressed", String(reveal));
+          button.setAttribute("aria-label", reveal ? hideLabel : showLabel);
+          if (eyeOpen) eyeOpen.classList.toggle("hidden", reveal);
+          if (eyeClosed) eyeClosed.classList.toggle("hidden", !reveal);
+        });
+      });
     </script>
   </body>
 </html>
