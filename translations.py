@@ -271,7 +271,7 @@ MALAY_TRANSLATIONS = {
     "Enter your full name, with at least two words.": "Masukkan nama penuh yang mempunyai sekurang-kurangnya dua perkataan.",
     "Enter a valid email address.": "Masukkan alamat e-mel yang sah.",
      "Password must be at least 8 characters or above.": "Kata laluan mesti mempunyai sekurang-kurangnya 8 aksara.",
-     "Password must be at least 8 characters or aboveand contain at least one uppercase letter, one lowercase letter, one number, and one special character.": "Kata laluan mestilah mengandungi sekurang-kurangnya 8 aksara serta satu huruf besar, satu huruf kecil, satu nombor dan satu aksara khas.",
+     "Password must be at least 8 characters or above and contain at least one uppercase letter, one lowercase letter, one number, and one special character.": "Kata laluan mestilah mengandungi sekurang-kurangnya 8 aksara serta satu huruf besar, satu huruf kecil, satu nombor dan satu aksara khas.",
     "That username or email is already registered.": "Nama pengguna atau e-mel itu telah didaftarkan.",
     "Fill in your full name, username, and email.": "Masukkan nama penuh, nama pengguna dan e-mel anda.",
     "That username or email is already in use.": "Nama pengguna atau e-mel itu telah digunakan.",
