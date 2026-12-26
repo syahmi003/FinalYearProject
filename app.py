@@ -1830,6 +1830,24 @@ init_db()
 seed_questions()
 seed_topic_videos()
 
+
+@app.template_filter("question_parts")
+def question_parts(prompt):
+    import re
+
+    text = prompt.strip()
+    boundaries = list(re.finditer(
+        r"(?<=[.!?])\s+|(?<=,)\s+(?=(?:what|which|why|how|apakah|mengapakah|bagaimanakah)\b)",
+        text,
+        flags=re.IGNORECASE,
+    ))
+    if not boundaries:
+        return "", text
+
+    last = boundaries[-1]
+    return text[:last.start()], text[last.end():]
+
+
 @app.template_filter("myt")
 def format_malaysia_time(value):
     if not value:
