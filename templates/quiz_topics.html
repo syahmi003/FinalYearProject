@@ -39,7 +39,7 @@
           {% if topic.review_available %}
             <a href="{{ url_for('quiz_results', topic_id=topic.id) }}"
                class="block border-t border-violet-100 bg-violet-50/50 px-4 py-3 text-center text-sm font-extrabold text-violet-700 transition hover:bg-violet-100">
-              {{ _("Review your answers") }} · {{ topic.name }}
+              {{ _("Review your answers") }}
             </a>
           {% endif %}
           </div>
