@@ -264,6 +264,8 @@ MALAY_TRANSLATIONS = {
     "Too many login attempts. Please wait before trying again.": "Terlalu banyak percubaan log masuk. Sila tunggu sebelum mencuba lagi.",
     "You can try again in": "Anda boleh mencuba lagi dalam",
     "You can try again now.": "Anda boleh mencuba lagi sekarang.",
+    "Remaining login attempts: {attempts}/{limit}": "Baki percubaan log masuk: {attempts}/{limit}",
+    "Check remaining login attempts": "Semak baki percubaan log masuk",
     "If an account exists for that email, a password reset link will be sent shortly.": "Jika akaun menggunakan e-mel itu, pautan tetapan semula kata laluan akan dihantar sebentar lagi.",
     "That password reset link is invalid or has expired. Request a new one.": "Pautan tetapan semula kata laluan tidak sah atau telah tamat tempoh. Minta pautan baharu.",
     "That password is too long.": "Kata laluan itu terlalu panjang.",
