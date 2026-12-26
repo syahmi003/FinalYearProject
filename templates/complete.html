@@ -72,7 +72,11 @@
                 <p class="rounded-full bg-rose-50 px-3 py-1 text-xs font-extrabold text-rose-700">{{ _("Incorrect") }}</p>
               {% endif %}
             </div>
-            <h3 class="mt-3 text-lg font-extrabold leading-snug text-neutral-950">{{ item.prompt }}</h3>
+           {% set scenario, objective = item.prompt|question_parts %}
+            <h3 class="mt-3 text-lg font-normal leading-snug text-neutral-950">
+              {% if scenario %}{{ scenario }} {% endif %}
+              <strong class="font-extrabold">{{ objective }}</strong>
+            </h3>
             <p class="mt-2 text-sm font-bold {% if item.is_correct %}text-emerald-700{% else %}text-rose-700{% endif %}">
               {% if item.is_correct %}
                 {{ _("You chose {selected}. That answer is correct.").format(selected=item.selected) }}
