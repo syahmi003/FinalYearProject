@@ -3380,17 +3380,17 @@ def profile():
             password_confirmation = request.form.get("password_confirmation", "")
 
             if len(current_password) > 200:
-                flash("Your current password is incorrect.")
-                return redirect(url_for("profile"))
+                flash("Your current password is incorrect.", "password_error")
+                return redirect(url_for("profile", _anchor="change-password"))
             if not valid_new_password(new_password):
-                flash(PASSWORD_RULE_MESSAGE)
-                return redirect(url_for("profile"))
+                flash(PASSWORD_RULE_MESSAGE, "password_error")
+                return redirect(url_for("profile", _anchor="change-password"))
             if len(new_password) > 200:
-                flash("That password is too long.")
-                return redirect(url_for("profile"))
+                flash("That password is too long.", "password_error")
+                return redirect(url_for("profile", _anchor="change-password"))
             if new_password != password_confirmation:
-                flash("The passwords do not match.")
-                return redirect(url_for("profile"))
+                flash("The passwords do not match.", "password_error")
+                return redirect(url_for("profile", _anchor="change-password"))
 
             with get_db() as connection:
                 connection.execute("BEGIN IMMEDIATE")
@@ -3401,8 +3401,8 @@ def profile():
                 if row is None or not check_password_hash(
                     row["password_hash"], current_password
                 ):
-                    flash("Your current password is incorrect.")
-                    return redirect(url_for("profile"))
+                    flash("Your current password is incorrect.", "password_error")
+                    return redirect(url_for("profile", _anchor="change-password"))
                 connection.execute(
                     """
                     UPDATE users
@@ -3423,8 +3423,9 @@ def profile():
             updated_session_user = dict(session["user"])
             updated_session_user["auth_version"] += 1
             session["user"] = updated_session_user
-            flash("Your password has been changed.")
-            return redirect(url_for("profile"))
+            flash("Your password has been changed.", "password_success")
+            return redirect(url_for("profile", _anchor="change-password"))
+
 
         if action == "delete_account":
             current_password = request.form.get("current_password", "")
