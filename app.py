@@ -814,7 +814,17 @@ LOGIN_FAILURE_WINDOW_MINUTES = 15
 
 
 def _login_throttle_key():
+    from ipaddress import ip_address
+
     remote_addr = request.remote_addr or "unknown"
+
+    if os.environ.get("RAILWAY_PUBLIC_DOMAIN"):
+        client_ip = request.headers.get("X-Real-IP", "").strip()
+        try:
+            remote_addr = str(ip_address(client_ip))
+        except ValueError:
+            pass
+
     return hmac.new(
         app.config["SECRET_KEY"].encode("utf-8"),
         f"login-ip:{remote_addr}".encode("utf-8"),
