@@ -14,9 +14,11 @@
       {% endif %}
    {% endwith %}
 
-    <p id="login-attempts-count" class="mt-3 text-center text-sm font-bold {{ 'text-rose-700' if login_attempts_remaining <= 2 else 'text-neutral-700' }}" role="status" aria-live="polite">
-      {{ _("Remaining login attempts: {attempts}/{limit}").format(attempts=login_attempts_remaining, limit=login_failure_limit) }}
-    </p>
+   {% if login_attempts_remaining < login_failure_limit or login_locked_seconds %}
+      <p id="login-attempts-count" class="mt-3 text-center text-sm font-bold text-rose-700" role="status" aria-live="polite">
+        {{ _("Remaining login attempts: {attempts}/{limit}").format(attempts=login_attempts_remaining, limit=login_failure_limit) }}
+      </p>
+    {% endif %}
 
     {% if login_locked_seconds %}
       <p class="mt-3 text-center text-sm font-bold text-rose-700" role="status" aria-live="polite">
