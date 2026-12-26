@@ -92,7 +92,7 @@ GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 PROJECT_CONTACT = "cyberawarefyp@gmail.com"
 
 PASSWORD_RULE_MESSAGE = (
-    "Password must be 8 to 200 characters and contain at least one uppercase letter, "
+    "Password must be at least 8 characters or above and contain at least one uppercase letter, "
     "one lowercase letter, one number, and one special character."
 )
 
