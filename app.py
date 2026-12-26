@@ -3040,32 +3040,40 @@ def quiz_board():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
-    #if request.method == "GET" and session.get("user"):
-        #return redirect(url_for("quiz_board"))
     if request.method == "GET" and get_authenticated_user():
         return redirect(url_for("landing"))
 
     throttle_key = _login_throttle_key()
     login_locked_seconds = _login_retry_after(throttle_key)
 
+    def render_login_page(status=200):
+        remaining = (
+            0 if login_locked_seconds is not None
+            else _login_attempts_remaining(throttle_key)
+        )
+        page = render_template(
+            "login.html",
+            login_locked_seconds=login_locked_seconds,
+            login_attempts_remaining=remaining,
+            login_failure_limit=LOGIN_FAILURE_LIMIT,
+        )
+        if status == 429:
+            return page, status, {"Retry-After": str(login_locked_seconds)}
+        return page, status
+
     if request.method == "POST":
         if login_locked_seconds is not None:
             flash("Too many login attempts. Please wait before trying again.")
-            return render_template(
-                "login.html",
-                login_locked_seconds=login_locked_seconds,
-            ), 429, {
-                "Retry-After": str(login_locked_seconds)
-            }
+            return render_login_page(429)
 
         identity = request.form.get("identity", "").strip()
         password = request.form.get("password", "")
         if not identity or not password:
             flash("Enter your username or email and a password.")
-            return render_template("login.html"), 400
+            return render_login_page(400)
         if len(identity) > 120 or len(password) > 200:
             flash("That entry is too long.")
-            return render_template("login.html"), 400
+            return render_login_page(400)
 
         row = find_user_by_identity(identity)
         if (
@@ -3077,38 +3085,18 @@ def login():
             login_locked_seconds = _login_retry_after(throttle_key)
             if login_locked_seconds is not None:
                 flash("Too many login attempts. Please wait before trying again.")
-                return render_template(
-                    "login.html",
-                    login_locked_seconds=login_locked_seconds,
-                ), 429, {
-                    "Retry-After": str(login_locked_seconds)
-                }
-            attempts_remaining = _login_attempts_remaining(throttle_key)
-            if 1 <= attempts_remaining <= 4:
-                flash(
-                    "Invalid username/email or password. "
-                    "You have {attempts} login attempts remaining.".format(
-                        attempts=attempts_remaining
-                    )
-                )
-                return render_template("login.html"), 400
+                return render_login_page(429)
             flash("Invalid username/email or password.")
-            return render_template("login.html"), 400
+            return render_login_page(400)
 
         _clear_login_failures(throttle_key)
         begin_session(row["id"], row["username"], row["email"])
         return redirect(url_for("landing"))
-        #begin_session(row["id"], row["username"], row["email"])
-        #return redirect(url_for("quiz_board"))
 
     if login_locked_seconds is not None:
         flash("Too many login attempts. Please wait before trying again.")
-    return render_template(
-        "login.html",
-        login_locked_seconds=login_locked_seconds,
-    )
-
-
+    return render_login_page()
+    
 @app.route("/forgot-password", methods=["GET", "POST"])
 def forgot_password():
     if request.method == "POST":
