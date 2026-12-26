@@ -3,6 +3,28 @@
 {% block title %}{{ _("Profile") }} · CyberAware{% endblock %}
 
 {% block content %}
+{% macro profile_password_input(field_id, field_name, autocomplete_value, min_length=none) %}
+  <div class="relative" data-password-field>
+    <input id="{{ field_id }}" name="{{ field_name }}" type="password"
+      required maxlength="200" {% if min_length is not none %}minlength="{{ min_length }}"{% endif %}
+      autocomplete="{{ autocomplete_value }}"
+      class="w-full rounded-2xl border-2 border-violet-100 bg-violet-50/50 py-3 pl-4 pr-12 font-semibold outline-none transition focus:border-violet-500 focus:bg-white">
+    <button type="button" data-password-toggle
+      aria-label="{{ _('Show password') }}" aria-controls="{{ field_id }}" aria-pressed="false"
+      data-show-label="{{ _('Show password') }}" data-hide-label="{{ _('Hide password') }}"
+      class="absolute inset-y-0 right-0 flex items-center rounded-r-2xl px-3.5 text-neutral-500 hover:text-violet-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-600">
+      <svg data-eye-open class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+      <svg data-eye-closed class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M3 3l18 18"/>
+      </svg>
+    </button>
+  </div>
+{% endmacro %}
 <main class="flex flex-1 justify-center px-4 py-10">
   <section class="w-full max-w-2xl space-y-6">
     <article class="rounded-[28px] bg-white px-7 py-10 shadow-[0_24px_60px_rgba(40,10,80,0.25)] sm:px-10">
@@ -69,11 +91,11 @@
         <input type="hidden" name="action" value="change_password">
         <div>
           <label for="password_current_password" class="mb-2 block text-sm font-bold text-neutral-700">{{ _("Current password") }}</label>
-          <input id="password_current_password" name="current_password" type="password" required maxlength="200" autocomplete="current-password" class="w-full rounded-2xl border-2 border-violet-100 bg-violet-50/50 px-4 py-3 font-semibold outline-none transition focus:border-violet-500 focus:bg-white">
+          {{ profile_password_input('password_current_password', 'current_password', 'current-password') }}
         </div>
          <div>
           <label for="new_password" class="mb-2 block text-sm font-bold text-neutral-700">{{ _("New password") }}</label>
-          <input id="new_password" name="new_password" type="password" required minlength="8" maxlength="200" autocomplete="new-password" class="w-full rounded-2xl border-2 border-violet-100 bg-violet-50/50 px-4 py-3 font-semibold outline-none transition focus:border-violet-500 focus:bg-white">
+          {{ profile_password_input('new_password', 'new_password', 'new-password', 8) }}
         </div>
         <ul id="password-rules" class="space-y-1 text-sm font-semibold" aria-live="polite">
           {% for rule, label in [('length', 'At least 8 characters'), ('upper', 'An uppercase letter (A-Z)'), ('lower', 'A lowercase letter (a-z)'), ('number', 'A number (0-9)'), ('symbol', 'A special character')] %}
@@ -82,7 +104,7 @@
         </ul>
           <div>
           <label for="password_confirmation" class="mb-2 block text-sm font-bold text-neutral-700">{{ _("Confirm new password") }}</label>
-          <input id="password_confirmation" name="password_confirmation" type="password" required minlength="8" maxlength="200" autocomplete="new-password" class="w-full rounded-2xl border-2 border-violet-100 bg-violet-50/50 px-4 py-3 font-semibold outline-none transition focus:border-violet-500 focus:bg-white">
+          {{ profile_password_input('password_confirmation', 'password_confirmation', 'new-password', 8) }}
         </div>
         <p id="password-match" class="text-sm font-bold" role="status" hidden></p>
         <button type="submit" class="btn-solid w-full rounded-full px-6 py-3.5 text-base font-extrabold">{{ _("Update password") }}</button>
