@@ -3017,6 +3017,11 @@ def admin_add_question(topic_id):
 def render_quiz_board():
     user_id = session["user"]["id"]
     topics = topic_board(user_id)
+    results = {result["id"]: result for result in topic_result_options(user_id)}
+    for topic in topics:
+        topic["review_available"] = bool(
+            results.get(topic["id"], {}).get("review_available")
+        )
     course_complete = bool(topics) and all(topic["passed"] for topic in topics)
     if course_complete:
         ensure_course_attempt(user_id)
