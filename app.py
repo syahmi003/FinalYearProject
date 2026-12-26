@@ -3226,10 +3226,10 @@ def register():
         if len(full_name) < 3 or len(full_name.split()) < 2:
             flash("Enter your full name, with at least two words.")
             return render_template("register.html"), 400
-        if "@" not in email or "." not in email.split("@")[-1]:
+       if "@" not in email or "." not in email.split("@")[-1]:
             flash("Enter a valid email address.")
             return render_template("register.html"), 400
-       if len(username) > 80 or len(email) > 120 or len(password) > 200 or len(full_name) > 80:
+        if len(username) > 80 or len(email) > 120 or len(password) > 200 or len(full_name) > 80:
             flash("That entry is too long.")
             return render_template("register.html"), 400
         if not valid_new_password(password):
@@ -3352,13 +3352,13 @@ def profile():
             session["user"] = updated_session_user
             flash("Your profile has been updated.")
             return redirect(url_for("profile"))
-
-        if action == "change_password":
+            
+  if action == "change_password":
             current_password = request.form.get("current_password", "")
             new_password = request.form.get("new_password", "")
             password_confirmation = request.form.get("password_confirmation", "")
 
-              if len(current_password) > 200:
+            if len(current_password) > 200:
                 flash("Your current password is incorrect.")
                 return redirect(url_for("profile"))
             if not valid_new_password(new_password):
