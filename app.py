@@ -3139,7 +3139,7 @@ def reset_password(token):
     if request.method == "POST":
         password = request.form.get("password", "")
         password_confirmation = request.form.get("password_confirmation", "")
-              if not valid_new_password(password):
+        if not valid_new_password(password):
             flash(PASSWORD_RULE_MESSAGE)
             return render_template(
                 "reset_password.html",
@@ -3229,12 +3229,12 @@ def register():
         if "@" not in email or "." not in email.split("@")[-1]:
             flash("Enter a valid email address.")
             return render_template("register.html"), 400
-        if len(username) > 80 or len(email) > 120 or len(password) > 200 or len(full_name) > 80:
+       if len(username) > 80 or len(email) > 120 or len(password) > 200 or len(full_name) > 80:
             flash("That entry is too long.")
             return render_template("register.html"), 400
-       if not valid_new_password(password):
-    flash(PASSWORD_RULE_MESSAGE)
-    return render_template("register.html"), 400
+        if not valid_new_password(password):
+            flash(PASSWORD_RULE_MESSAGE)
+            return render_template("register.html"), 400
 
         with get_db() as connection:
             existing = connection.execute(
@@ -3358,10 +3358,10 @@ def profile():
             new_password = request.form.get("new_password", "")
             password_confirmation = request.form.get("password_confirmation", "")
 
-            if len(current_password) > 200:
+              if len(current_password) > 200:
                 flash("Your current password is incorrect.")
                 return redirect(url_for("profile"))
-                       if not valid_new_password(new_password):
+            if not valid_new_password(new_password):
                 flash(PASSWORD_RULE_MESSAGE)
                 return redirect(url_for("profile"))
             if len(new_password) > 200:
