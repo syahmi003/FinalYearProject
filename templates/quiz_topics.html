@@ -19,8 +19,9 @@
   <ol class="mt-8 grid w-full max-w-xl gap-3">
     {% for topic in topics %}
       <li>
-        {% if topic.unlocked %}
-          <a href="{{ url_for('quiz_lesson', topic_id=topic.id) }}" class="flex w-full items-center gap-4 rounded-[24px] bg-white px-4 py-4 text-left shadow-[0_16px_40px_rgba(49,16,110,0.16)] transition hover:bg-violet-50">
+       {% if topic.unlocked %}
+          <div class="overflow-hidden rounded-[24px] bg-white shadow-[0_16px_40px_rgba(49,16,110,0.16)]">
+            <a href="{{ url_for('quiz_lesson', topic_id=topic.id) }}" class="flex w-full items-center gap-4 px-4 py-4 text-left transition hover:bg-violet-50">
             <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-neutral-950 text-sm font-black text-white">{{ loop.index }}</span>
             <span class="min-w-0 flex-1">
               <span class="block text-xs font-extrabold uppercase tracking-wide text-violet-500">{{ _("Topic") }} {{ loop.index }}</span>
@@ -37,10 +38,11 @@
           </a>
           {% if topic.review_available %}
             <a href="{{ url_for('quiz_results', topic_id=topic.id) }}"
-               class="mt-2 block rounded-full bg-white px-4 py-2 text-center text-sm font-extrabold text-violet-700 hover:bg-violet-50">
-              {{ _("Review your answers") }}
+               class="block border-t border-violet-100 bg-violet-50/50 px-4 py-3 text-center text-sm font-extrabold text-violet-700 transition hover:bg-violet-100">
+              {{ _("Review your answers") }} · {{ topic.name }}
             </a>
           {% endif %}
+          </div>
         {% else %}
           <div class="flex items-center gap-4 rounded-[24px] bg-white/55 px-4 py-4 text-left" aria-disabled="true">
             <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-neutral-200 text-sm font-black text-neutral-500">{{ loop.index }}</span>
