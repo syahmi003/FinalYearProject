@@ -160,6 +160,8 @@ MALAY_TRANSLATIONS = {
     "New password": "Kata laluan baharu",
     "Confirm new password": "Sahkan kata laluan baharu",
     "Reset password": "Tetapkan semula kata laluan",
+    "Show password": "Tunjukkan kata laluan",
+    "Hide password": "Sembunyikan kata laluan",
     "Account settings": "Tetapan akaun",
     "Your profile": "Profil anda",
     "Update the details on your account. Your full name is used on your certificate.": "Kemas kini maklumat akaun anda. Nama penuh anda akan dipaparkan pada sijil.",
