@@ -3212,9 +3212,9 @@ def register():
         if len(username) > 80 or len(email) > 120 or len(password) > 200 or len(full_name) > 80:
             flash("That entry is too long.")
             return render_template("register.html"), 400
-        if len(password) < 8:
-            flash("Password must be at least 8 characters.")
-            return render_template("register.html"), 400
+       if not valid_new_password(password):
+    flash(PASSWORD_RULE_MESSAGE)
+    return render_template("register.html"), 400
 
         with get_db() as connection:
             existing = connection.execute(
