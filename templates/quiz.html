@@ -31,7 +31,14 @@
         <div class="rounded-[28px] bg-white px-7 py-9 text-center shadow-[0_18px_50px_rgba(49,16,110,0.18)] sm:px-10 sm:py-11">
           <p class="text-sm font-bold text-violet-500">{{ _("Question") }}</p>
           <p class="mx-auto mt-3 w-fit rounded-full bg-violet-100 px-3 py-1 text-xs font-extrabold text-violet-700">{{ topic_name }}</p>
-          <h2 class="mt-4 text-lg font-extrabold leading-snug text-neutral-950 sm:text-2xl">{{ prompt }}</h2>
+          {% set scenario, objective = prompt|question_parts %}
+
+<h2 class="mt-4 text-lg font-normal leading-snug text-neutral-950 sm:text-2xl">
+    {% if scenario %}
+        {{ scenario }}
+    {% endif %}
+    <strong class="font-extrabold">{{ objective }}</strong>
+</h2>
         </div>
         <span class="absolute right-0 top-1/2 hidden h-5 w-5 -translate-y-1/2 translate-x-1/2 rotate-45 bg-white lg:block"></span>
         <span class="absolute bottom-0 left-1/2 h-5 w-5 -translate-x-1/2 translate-y-1/2 rotate-45 bg-white lg:hidden"></span>
