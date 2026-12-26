@@ -90,8 +90,28 @@ PASSING_SCORE = 20
 ADAPTIVE_QUESTION_COUNT = 5
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 PROJECT_CONTACT = "cyberawarefyp@gmail.com"
+
+PASSWORD_RULE_MESSAGE = (
+    "Password must be 8 to 200 characters and contain at least one uppercase letter, "
+    "one lowercase letter, one number, and one special character."
+)
+
+
+def valid_new_password(password):
+    from string import punctuation
+
+    return (
+        8 <= len(password) <= 200
+        and any("A" <= c <= "Z" for c in password)
+        and any("a" <= c <= "z" for c in password)
+        and any("0" <= c <= "9" for c in password)
+        and any(c in punctuation for c in password)
+    )
+
+
 SCHEMA = """
 PRAGMA foreign_keys = ON;
+
 
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -3119,8 +3139,8 @@ def reset_password(token):
     if request.method == "POST":
         password = request.form.get("password", "")
         password_confirmation = request.form.get("password_confirmation", "")
-        if len(password) < 8:
-            flash("Password must be at least 8 characters.")
+              if not valid_new_password(password):
+            flash(PASSWORD_RULE_MESSAGE)
             return render_template(
                 "reset_password.html",
                 csrf_token=csrf_token(),
@@ -3341,8 +3361,8 @@ def profile():
             if len(current_password) > 200:
                 flash("Your current password is incorrect.")
                 return redirect(url_for("profile"))
-            if len(new_password) < 8:
-                flash("Password must be at least 8 characters.")
+                       if not valid_new_password(new_password):
+                flash(PASSWORD_RULE_MESSAGE)
                 return redirect(url_for("profile"))
             if len(new_password) > 200:
                 flash("That password is too long.")
