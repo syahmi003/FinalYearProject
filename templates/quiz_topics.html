@@ -33,8 +33,14 @@
                 <span class="mt-1 block text-sm font-bold text-neutral-500">{{ _("5 questions · pass with 4") }}</span>
               {% endif %}
             </span>
-            <span class="shrink-0 text-sm font-extrabold text-neutral-950">{{ _("Watch lesson") }}</span>
+           <span class="shrink-0 text-sm font-extrabold text-neutral-950">{{ _("Watch lesson") }}</span>
           </a>
+          {% if topic.review_available %}
+            <a href="{{ url_for('quiz_results', topic_id=topic.id) }}"
+               class="mt-2 block rounded-full bg-white px-4 py-2 text-center text-sm font-extrabold text-violet-700 hover:bg-violet-50">
+              {{ _("Review your answers") }}
+            </a>
+          {% endif %}
         {% else %}
           <div class="flex items-center gap-4 rounded-[24px] bg-white/55 px-4 py-4 text-left" aria-disabled="true">
             <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-neutral-200 text-sm font-black text-neutral-500">{{ loop.index }}</span>
